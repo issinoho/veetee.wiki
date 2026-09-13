@@ -9,6 +9,7 @@ and screen applications.
 veetee --telnet vms1                  # TELNET service (TCP/IP Services, MultiNet, TCPware)
 veetee --ssh system@vms1              # SSH server on OpenVMS
 veetee --serial /dev/ttyUSB0          # console or terminal port, 9600 8N1 XON/XOFF
+veetee --serial COM3                  # the same from Windows
 ```
 
 Telnet sessions negotiate binary mode, so 8-bit controls and DEC Multinational characters work.
@@ -51,9 +52,35 @@ These rely on DEC features that veetee implements:
 | MAIL, PHONE, MONITOR | Cursor positioning, double-size lines, 132 columns |
 | DCL line editing | Arrow keys, Ctrl keys, answerback |
 
-Keyboard layout: [[Keyboard]]. Acceptance testing of these applications on OpenVMS is milestone
-M6; please [open an issue](https://github.com/issinoho/veetee/issues) with a `--record` capture if a
-screen does not look right.
+Keyboard layout: [[Keyboard]]. In EDT and EVE, Num Lock is **Gold** (PF1) and keypad `/` is
+**Help** (PF2).
+
+## Recording applications for testing
+
+Real sessions become regression tests. Record one with checkpoints at the screens that matter:
+
+```sh
+veetee --model vt420 --record edt-keypad.vtrec --telnet vms1
+```
+
+Log in, work through the application, and press **Ctrl+Shift+M** at each screen worth checking.
+Then replay it:
+
+```sh
+vt-headless replay edt-keypad.vtrec --bless    # writes edt-keypad/checkpoint-01.screen, …
+```
+
+Read each screen against what the session showed. Recordings that are right go in
+`tests/conformance/openvms/`, where `cargo xtask openvms` replays them in CI. The checklist of
+applications still to record (EDT, EVE/TPU, MAIL, FMS, DECforms, MONITOR, SMG$ and
+`SET TERMINAL/INQUIRE`) is in that folder's README.
+
+Typed keys are left out of a recording unless you add `--record-keys`, but everything OpenVMS
+prints is kept — the node name, the user name it echoes, file contents. Save recordings outside
+your git checkout and review them before sharing.
+
+If a screen does not look right, please
+[open an issue](https://github.com/issinoho/veetee/issues) with a recording attached.
 
 ## Tips
 

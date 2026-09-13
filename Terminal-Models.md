@@ -34,10 +34,15 @@ provide yet: 19 sessions, 44 PCTerm, 45 soft key mapping and 46 ASCII emulation.
 - **VT510/VT520** — CHA/HPA/VPA and the other ECMA-48 cursor functions, cursor styles
   (DECSCUSR), DECNCSM, the VT500 private modes, Set-Up selections the host can change and report,
   terminal ID and mode selection (DECTID, DECTME), secure reset, session names as window titles,
-  26/42/53-line screens, Greek, Hebrew, Turkish, Cyrillic and ISO Latin-2/5 character sets, and
-  dual sessions.
+  26/42/53-line screens, Greek, Hebrew, Turkish, Cyrillic and ISO Latin-2/5 character sets,
+  modified function and editing keys (DECFNK), key programming by key position (DECPFK, DECPAK,
+  DECCKD and their reports), and dual sessions.
 - **VT525** — colour: SGR colours, assignable normal and alternate text colours (DECAC, DECATC),
   colour modes (DECSTGLT) and colour table reports (DECCTR).
+
+Models also differ in how they look: VT52–VT220 use 10×10-dot characters on a 4:3 screen, the
+VT320, VT420 and VT500 series 10×16-dot characters on their 800×400 raster (see
+[[Using veetee]]).
 
 Every control function, with its status and the manual it follows, is listed in the
 [compatibility matrix](https://github.com/issinoho/veetee/blob/main/docs/compat-matrix.md).

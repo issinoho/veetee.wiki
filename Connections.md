@@ -1,15 +1,15 @@
 # Connections
 
-veetee opens one connection per window. Choose it on the command line; without one, veetee runs
+veetee opens one connection per session. Choose it on the command line; without one, veetee runs
 your login shell.
 
 | Option | Connection |
 |--------|------------|
-| *(none)* | Your login shell in a local pseudo-terminal |
-| `--command 'CMD'` | Any program, run with `/bin/sh -c` |
+| *(none)* | Your login shell (`$SHELL`; Command Prompt on Windows) on a local pseudo-terminal |
+| `--command 'CMD'` | Any program, run with `/bin/sh -c` (`cmd /C` on Windows) |
 | `--telnet HOST[:PORT]` or `telnet://HOST:PORT` | Telnet (port 23 by default) |
 | `--ssh [USER@]HOST` or `ssh://USER@HOST` | SSH through the system OpenSSH client |
-| `--serial DEVICE` | A serial line such as `/dev/ttyUSB0` |
+| `--serial DEVICE` | A serial line: `/dev/ttyUSB0` on Linux, `COM3` on Windows |
 | `--port PORT` | TCP port for `--telnet` or `--ssh` |
 
 Add `--sessions 2` to open two sessions to the same destination in one split window (see
@@ -30,20 +30,24 @@ F5 (Break) sends a Telnet BREAK.
 
 ## SSH
 
-SSH runs your system `ssh -tt`. Keys, agents, `~/.ssh/config`, `ProxyJump` and `known_hosts`
-therefore behave exactly as they do in a shell. `TERM` is set to the model's terminfo name
-(`vt420` by default). Password prompts appear in the terminal window.
+SSH runs your system `ssh -tt` (on Windows, the OpenSSH client that ships with Windows). Keys,
+agents, `~/.ssh/config`, `ProxyJump` and `known_hosts` therefore behave exactly as they do in a
+shell. `TERM` is set to the model's terminfo name (`vt420` by default). Password prompts appear in
+the terminal window.
 
 ```sh
 veetee --ssh system@vms1
 veetee --ssh vms1 --port 2222
 ```
 
+OpenSSH only sends a BREAK through its escape sequence: press Return, then type `~B`.
+
 ## Serial lines
 
 ```sh
 veetee --serial /dev/ttyUSB0                                  # 9600 8N1, XON/XOFF
 veetee --serial /dev/ttyUSB0 -b 19200 -d 7 -p e -s 1 -f h     # picocom-style options
+veetee --serial COM3                                          # Windows
 ```
 
 | Option | Values | Default (DEC factory Set-Up) |
@@ -57,7 +61,7 @@ veetee --serial /dev/ttyUSB0 -b 19200 -d 7 -p e -s 1 -f h     # picocom-style op
 The port is opened for exclusive use. F5 sends a line break. F1 (Hold Screen) stops reading, so
 the host is flow-controlled just as with the Hold Screen key on a real terminal.
 
-To use a serial port without root, join the `dialout` group and log in again:
+On Linux, join the `dialout` group and log in again to use a serial port without root:
 
 ```sh
 sudo usermod -aG dialout $USER
@@ -65,13 +69,25 @@ sudo usermod -aG dialout $USER
 
 ## LAT
 
-LAT (Local Area Transport) is planned; see [[Roadmap]].
+LAT (Local Area Transport) and Telnet COM port control (RFC 2217) for terminal servers are
+planned; see [[Roadmap]].
 
 ## Recording a session
 
-`--record FILE` appends everything the host sends to `FILE`. Recordings are useful for bug reports
-and can be replayed through the parser with `vt-headless trace` (see [[Conformance Testing]]).
+`--record FILE.vtrec` records a session: everything the host sent, the terminal's replies, and
+named **checkpoints**. Press **Ctrl+Shift+M**, or choose *Mark Checkpoint* in the window menu,
+whenever the screen shows something worth checking.
 
 ```sh
-veetee --record vms1.bin --telnet vms1
+veetee --record edt.vtrec --telnet vms1
+vt-headless replay edt.vtrec --bless     # write edt/checkpoint-01.screen, …
+vt-headless replay edt.vtrec             # later: compare the screens again
 ```
+
+**Typed keys are left out** unless you add `--record-keys`, so passwords do not end up in the file.
+The host's output is recorded, though, including anything it echoes (such as your user name) and
+the text of every screen. Review a recording before sharing it.
+
+A `.vtrec` file is plain text: a header with the terminal configuration, then one line per event
+with a timestamp and base64 data. Recordings of real OpenVMS applications become tests; see
+[[OpenVMS]] and [[Conformance Testing]].

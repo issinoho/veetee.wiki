@@ -1,13 +1,15 @@
 # Conformance Testing
 
-veetee is tested at three levels: unit tests for each control function, scripted runs of
-**vttest** compared with golden screens, and **esctest2** with a list of explained differences.
-All of them run in CI on every push.
+veetee is tested at four levels: unit tests for each control function, scripted runs of
+**vttest** compared with golden screens, **esctest2** with a list of explained differences, and
+**recordings** of real OpenVMS sessions replayed through the emulator. All of them run in CI on
+every push, and the unit tests also run on Windows.
 
 ```sh
 cargo test --workspace         # unit and integration tests
 cargo xtask vttest             # vttest suite (needs curl, a C compiler and make)
 cargo xtask esctest            # esctest2 (needs git and python3)
+cargo xtask openvms            # replay the OpenVMS recordings
 ```
 
 ## Unit tests
@@ -78,6 +80,27 @@ The task fails if a test fails that is not on the list, if a listed test starts 
 entry has no reason. `cargo xtask esctest --update` rewrites the list, keeping existing reasons and
 marking new entries `TODO: triage`. esctest2 is GPL-licensed and is only downloaded and run, never
 included in veetee.
+
+## Session recordings
+
+`veetee --record FILE.vtrec` records what a host sends, the terminal's replies and checkpoints
+(see [[Connections]]). `vt-headless replay FILE.vtrec` feeds the recording through a terminal with
+the recorded configuration and compares the screen at each checkpoint, and at the end, with
+`FILE/NAME.screen` (in the snapshot format above):
+
+```sh
+vt-headless replay edt.vtrec --bless          # write the screens after checking them
+vt-headless replay edt.vtrec                  # compare
+vt-headless replay edt.vtrec --golden DIR     # screens somewhere else
+```
+
+`cargo xtask openvms` replays every recording in `tests/conformance/openvms/`.
+
+## Windows
+
+The CI `windows` job builds the workspace with MSYS2's GTK 4 and libadwaita, runs the tests,
+bundles the release zip, and launches it with Mesa's software OpenGL to capture a screenshot of a
+Command Prompt session (uploaded as a build artifact).
 
 ## Parser traces and fuzzing
 

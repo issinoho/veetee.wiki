@@ -2,6 +2,7 @@
 
 **Using veetee**
 - [[Getting Started]]
+- [[Windows]]
 - [[Connections]]
 - [[Using veetee]]
 - [[Keyboard]]

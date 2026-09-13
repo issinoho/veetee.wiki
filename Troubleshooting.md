@@ -2,31 +2,42 @@
 
 ## veetee does not start
 
-- **Missing libraries** (`libgtk-4.so.1`, `libadwaita-1.so.0`): install GTK 4 and libadwaita,
-  e.g. `sudo apt install libgtk-4-1 libadwaita-1-0`.
-- **Blank or black window**: veetee needs OpenGL 3.3. Check `glxinfo -B` (package `mesa-utils`);
-  inside virtual machines enable 3D acceleration.
+- **Missing libraries** on Linux (`libgtk-4.so.1`, `libadwaita-1.so.0`): install GTK 4 and
+  libadwaita, e.g. `sudo apt install libgtk-4-1 libadwaita-1-0`.
+- **Blank or black window**: veetee needs OpenGL 3.3. On Linux check `glxinfo -B` (package
+  `mesa-utils`); inside virtual machines enable 3D acceleration.
+- **Windows: nothing appears, or "OpenGL unavailable"**: update the graphics driver. Remote Desktop
+  sessions and some virtual machines only offer OpenGL 1.1.
+- **Windows: SmartScreen warning**: the build is not code-signed yet; choose *More info* →
+  *Run anyway*.
+- **Windows: a missing DLL**: keep the `bin`, `lib` and `share` folders of the zip together;
+  `veetee.exe` cannot be copied out on its own.
 
 ## Serial port: permission denied or busy
 
-- Join the `dialout` group (`sudo usermod -aG dialout $USER`) and log in again.
-- veetee opens the port exclusively; close other programs such as picocom, minicom or
+- Linux: join the `dialout` group (`sudo usermod -aG dialout $USER`) and log in again.
+- veetee opens the port exclusively; close other programs such as picocom, minicom, PuTTY or
   ModemManager that hold it.
+- Windows: use the name Device Manager shows under *Ports (COM & LPT)*, e.g. `--serial COM3`.
 - Garbled text usually means a speed or parity mismatch; see [[Connections]].
 
 ## Keys do not do what the host expects
 
 - On OpenVMS run `SET TERMINAL/INQUIRE` and check `SHOW TERMINAL` (see [[OpenVMS]]).
 - Your desktop may take F-keys or Ctrl+Shift shortcuts for itself; check the desktop keyboard
-  shortcuts.
-- The keypad follows the LK401 layout: Num Lock is PF1 ([[Keyboard]]).
+  shortcuts, or move the binding in the Keyboard Map window.
+- The keypad follows the LK401 layout: Num Lock is PF1, keypad `/` is PF2 ([[Keyboard]]).
+- If you changed the keymap and want the original back, use **Restore Defaults** in the Keyboard
+  Map window.
 
 ## The screen looks wrong
 
-Record the session and open an issue with the file attached:
+Record the session with a checkpoint (Ctrl+Shift+M) at the wrong screen and open an issue with
+the file attached:
 
 ```sh
-veetee --record problem.bin --telnet vms1
+veetee --record problem.vtrec --telnet vms1
 ```
 
-Mention the model (`--model`), the host and application, and what the real terminal shows.
+Mention the model (`--model`), the host and application, and what the real terminal shows. Typed
+keys are not in the recording, but the host's output is; check it for anything private first.

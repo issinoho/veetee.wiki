@@ -2,16 +2,33 @@
 
 ## The window
 
-The terminal page is drawn like a DEC CRT: a fixed 4:3 screen with pixel fonts, dot stretching and
-scan lines. The window menu has:
+The terminal page is drawn like a DEC CRT, with the proportions of the model's screen, pixel
+fonts, dot stretching and scan lines. The window menu has:
 
+- **Phosphor** — white (P4), green (P1) or amber (P3); `--phosphor` chooses it at start
 - **Open Second Session** — a second connection to the same destination (see below)
-- **Phosphor** — white (P4), green (P1) or amber (P3)
+- **Mark Checkpoint** — a named point in the session recording (see [[Connections]])
+- **Keyboard Map…** — the keymap editor (see [[Keyboard]])
 - **Full Screen**
 - **About veetee**
 
-132-column mode really narrows the characters, and double-width and double-height lines are drawn
-by doubling pixels, as the hardware did.
+## Fonts and screen proportions
+
+Each model family draws with fonts on its own character cells, like the hardware:
+
+| Models | Screen | 80 columns | 132 columns |
+|--------|--------|------------|-------------|
+| VT52, VT100, VT102, VT220 | 4:3; each dot row is two scan lines | 10×10 dots | 6×10 dots |
+| VT320, VT420, VT510, VT520, VT525 | 800×400 pixels of 1:1.4; one scan line per dot row | 10×16 dots (24 lines), 10×10 (36 lines), 10×8 (48 lines) | 6×16, 6×10, 6×8 |
+
+The VT420 cell sizes are those of EK-VT420-RM table 5-5. The 10×16 and 6×16 fonts are drawn by hand
+and cover DEC Special Graphics, Supplemental and Technical, ISO Latin-1, Latin-2 and Latin-5,
+Turkish, Greek, Hebrew and Cyrillic; the smaller cells are resampled from them so that separate
+strokes stay separate. 132-column mode switches to the narrow font rather than squeezing the wide
+one, and a 36- or 48-line screen keeps the page width and uses shorter cells.
+
+Double-width and double-height lines are drawn by doubling dots, and soft fonts (DECDLD) are drawn
+from the host's own dot patterns.
 
 The VT525 model draws in colour; the host can assign normal and alternate text colours and load
 its own 16-colour map. Hosts can also choose a blinking or steady, block or underline cursor
@@ -44,6 +61,8 @@ DECforms and some SMG$ applications do.
 The VT420 model has page memory: six 24-line pages by default. A host can select 25, 36, 48, 72 or
 144 lines per page, and 24, 36 or 48 lines on the screen. When the page is longer than the screen,
 the view follows the cursor (DECVCCM), and SU/SD pan through the page as on a real VT420.
+Ctrl+↑ and Ctrl+↓ pan the view yourself; Ctrl+End and Ctrl+Page Down look at the previous and next
+pages.
 
 ## Hold Screen
 
@@ -67,5 +86,6 @@ Ctrl+F5 (or Ctrl+Break) sends the answerback message.
 
 ## Not yet available
 
-Set-Up (F3) and Print Screen (F2) show a notice for now; tones from DECPS, key click and bell
-volumes are not played yet; see [[Roadmap]].
+Set-Up (F3) and Print Screen (F2) show a notice for now; the bell, key click and DECPS tones are
+not played yet, and there is no smooth scrolling or CRT glow. These are the rest of milestone M7;
+see [[Roadmap]].

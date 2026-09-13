@@ -7,13 +7,14 @@ fuzzed and driven by scripts.
 |-------|------|
 | `vt-parser` | Allocation-free DEC STD 070 / ECMA-48 parser (Williams state machine): 7-bit and 8-bit controls, UTF-8, VT52; CSI, DCS, OSC, APC, PM, SOS |
 | `vt-core` | The terminal: page memory, cells and line sizes, modes, margins, character sets, soft fonts, UDKs, status line, macros, reports, DEC keyboard encoding, selection text |
-| `vt-keyboard` | GDK key symbols → LK401 keys and local functions |
-| `vt-fonts` | Original bitmap fonts in a text format, and their parser |
-| `vt-render` | OpenGL renderer: instanced cell quads, glyph and soft-font atlases, CRT effects |
-| `vt-transport` | `Transport` trait; local PTY, serial (termios), Telnet, SSH (OpenSSH client) |
-| `veetee` | GTK4/libadwaita application: a window holds one or two sessions (`workspace.rs`), each drawn by a terminal view |
-| `vt-headless` | Script runner and parser tracer used by the conformance suites |
-| `xtask` | `cargo xtask vttest`, `esctest` and `dist` |
+| `vt-keyboard` | The TOML keymap (`keymap.rs`, built-in `default.toml`): GDK key symbols → LK401 keys and local functions; PC key positions → LK411 stations |
+| `vt-fonts` | Original bitmap fonts in a text format, their parser, font sets per terminal family and the stroke-preserving resampler |
+| `vt-render` | OpenGL renderer: page layout on the model's raster, instanced cell quads, glyph and soft-font atlases, CRT effects |
+| `vt-transport` | `Transport` trait; local PTY (ConPTY on Windows), serial (termios or Win32), Telnet, SSH (OpenSSH client) |
+| `veetee` | GTK4/libadwaita application: a window holds one or two sessions (`workspace.rs`), each drawn by a terminal view; keymap editor |
+| `vt-headless` | Script runner, recording replay and parser tracer used by the conformance suites |
+| `xtask` | `cargo xtask vttest`, `esctest`, `openvms` and `dist` |
+| `packaging/windows` | Bundles the Windows zip with the GTK runtime from MSYS2 |
 
 ## Data flow
 
@@ -33,7 +34,11 @@ Each session has an I/O thread that reads from the transport and feeds the termi
 behind a mutex. Replies (device reports) are written straight back to the host. The GTK thread
 receives a redraw notice, locks the terminal briefly to build the instance buffer, and draws it
 with OpenGL. Keys go through `vt-keyboard` into `Terminal::key`, which encodes them for the
-current modes.
+current modes, or into a host-programmed definition when the VT520 key programming
+(`keyprog.rs`) has one for that key position.
+
+With `--record`, the I/O thread also writes each read, reply and checkpoint to a `.vtrec`
+recording (`recording.rs`), which `vt-headless replay` plays back.
 
 ## Terminal model
 
@@ -49,12 +54,26 @@ current modes.
   renditions to colours; the colour mode in effect when a character is written is kept with it.
 - **VT500 Set-Up** (`terminal/vt520.rs`) keeps host-selectable settings and the VT500 private
   modes for reporting.
+- **Key programming** (`keyprog.rs`) stores DECPFK/DECPAK definitions by LK411 key station in
+  the VT520's 768 bytes of key memory.
 - **Configuration** (`Config`) holds the model and Set-Up values; `Extensions` holds opt-in xterm
   behaviour.
+
+## Fonts and rendering
+
+A `FontSet` holds every face a terminal family shows: for the VT420 family, hand-drawn 10×16 and
+6×16 fonts for 24-line screens, and 10×10, 6×10, 10×8 and 6×8 faces for 36 and 48 lines. Faces
+without a hand-drawn glyph take one resampled from a larger face: each axis merges neighbouring dot
+columns or rows, choosing per glyph the grouping that keeps separate strokes separate, while line
+drawing uses a fixed grouping so it still joins across cells. The renderer uploads all faces into
+one atlas, picks the face for the current column mode and screen height, and sizes the page from
+the family's raster (`Family::line_aspect`).
 
 ## Licensing
 
 Code is MIT OR Apache-2.0; `cargo deny` allows only permissive dependencies. Fonts are SIL OFL.
 Test tools under other licences (vttest, esctest2) are downloaded at test time, never vendored.
+The Windows zip bundles unmodified MSYS2 builds of GTK, libadwaita and their dependencies (mostly
+LGPL) as separate DLLs, with their licences in its `licenses` folder.
 The VT500 character set tables are generated from xterm's transcriptions under its MIT-style
 licence; see `THIRD-PARTY.md`.
