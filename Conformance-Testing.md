@@ -13,7 +13,7 @@ cargo xtask esctest            # esctest2 (needs git and python3)
 ## Unit tests
 
 `crates/vt-core/tests/` holds tests grouped by terminal generation (`terminal.rs`,
-`vt220_vt320.rs`, `vt420.rs`). Each feeds host output to a `Terminal` and checks the screen,
+`vt220_vt320.rs`, `vt420.rs`, `vt520.rs`). Each feeds host output to a `Terminal` and checks the screen,
 cursor, modes or replies. Test comments cite the DEC manual section they follow.
 
 ## vttest
@@ -46,7 +46,8 @@ modes decawm decom
 
 Each row is `NN S|text`, where `S` is the line size (blank single, `W` double width, `T`/`B`
 double height top/bottom). A `~` line gives renditions per cell (bold 1, underline 2, blink 4,
-reverse 8), a `p` line marks protected cells, soft-font characters show as `▯`. A `memory` line
+reverse 8), a `p` line marks protected cells, `f` and `b` lines give foreground and background
+colour indexes (`.` for the default), soft-font characters show as `▯`. A `memory` line
 appears when the cursor is off page 1 or the screen shows part of a longer page.
 
 ### Session script commands
@@ -67,11 +68,11 @@ appears when the cursor is off page 1 or the screen shows part of a longer page.
 
 ## esctest2
 
-`cargo xtask esctest` fetches esctest2 at a pinned commit and runs it against the VT420 model with
-xterm compatibility enabled, at `--max-vt-level=4`. esctest2 describes xterm, so some tests fail by
+`cargo xtask esctest` fetches esctest2 at a pinned commit and runs it against the VT525 model with
+xterm compatibility enabled, at `--max-vt-level=5`. esctest2 describes xterm, so some tests fail by
 design. Each expected failure is listed in `tests/conformance/esctest/expected-failures.txt`
-together with its reason — xterm-only features, VT510 functions the VT420 lacks, or a documented
-DEC behaviour.
+together with its reason — xterm-only features, modes esctest expects xterm to lack, or a
+documented DEC behaviour.
 
 The task fails if a test fails that is not on the list, if a listed test starts passing, or if an
 entry has no reason. `cargo xtask esctest --update` rewrites the list, keeping existing reasons and

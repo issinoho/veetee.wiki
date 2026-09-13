@@ -24,8 +24,9 @@ available only as an explicit option.
 
 ## Status
 
-Milestone **M3** is complete: the VT100/VT102/VT52, VT220/VT320 and VT420 feature sets, with
-Telnet, SSH, serial and local connections. The per-function status, with a source for each
+Milestone **M4** is complete (release 0.4.0): the VT100/VT102/VT52, VT220/VT320, VT420 and
+VT510/VT520/VT525 feature sets — including VT525 colour, the VT500 character sets and dual
+sessions — with Telnet, SSH, serial and local connections. The per-function status, with a source for each
 behaviour, is in the [compatibility matrix](https://github.com/issinoho/veetee/blob/main/docs/compat-matrix.md).
 
 veetee is open source under MIT or Apache-2.0; its fonts are original designs under the SIL Open

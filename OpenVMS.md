@@ -28,6 +28,9 @@ default, see [[Terminal Models]]), and OpenVMS sets the device type and its capa
 reply. To make this permanent, put `SET TERMINAL/INQUIRE` in `LOGIN.COM`, guarded by
 `F$MODE() .EQS. "INTERACTIVE"`.
 
+With `--model vt520` or `--model vt525` the reply identifies a VT500-series terminal instead, for
+applications that use VT500 features such as colour.
+
 You can also set characteristics explicitly:
 
 ```

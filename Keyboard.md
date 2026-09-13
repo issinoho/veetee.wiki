@@ -11,7 +11,7 @@ mode, keypad application mode, 7-bit or 8-bit controls, VT52 mode), exactly as o
 | F1 or Pause | Hold Screen |
 | F2 or Print Screen | Print Screen |
 | F3 | Set-Up |
-| F4 | Data/Talk (session) |
+| F4 | Session — moves the keyboard to the other session |
 | F5 or Break | Break |
 | Ctrl+F5 or Ctrl+Break | Answerback |
 | F6–F12 | F6–F12 |
@@ -19,6 +19,9 @@ mode, keypad application mode, 7-bit or 8-bit controls, VT52 mode), exactly as o
 | Ctrl+F6–F12, Ctrl+Shift+F1–F10 | User-defined keys (DEC Shift+F6–F20) |
 
 In VT100 mode F11, F12 and F13 send ESC, BS and LF, like an LK201 in VT100 mode.
+
+On the VT500 models a host can give F1–F4 to the application or disable them (DECLFKC), and
+disable the copy and paste keys (DECELF).
 
 ## Editing keypad
 

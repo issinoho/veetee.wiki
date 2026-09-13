@@ -11,7 +11,7 @@ fuzzed and driven by scripts.
 | `vt-fonts` | Original bitmap fonts in a text format, and their parser |
 | `vt-render` | OpenGL renderer: instanced cell quads, glyph and soft-font atlases, CRT effects |
 | `vt-transport` | `Transport` trait; local PTY, serial (termios), Telnet, SSH (OpenSSH client) |
-| `veetee` | GTK4/libadwaita application |
+| `veetee` | GTK4/libadwaita application: a window holds one or two sessions (`workspace.rs`), each drawn by a terminal view |
 | `vt-headless` | Script runner and parser tracer used by the conformance suites |
 | `xtask` | `cargo xtask vttest`, `esctest` and `dist` |
 
@@ -45,6 +45,10 @@ current modes.
   selects which lines are on screen.
 - **Character sets** translate codes through G0–G3/GL/GR, national replacement sets, DEC
   Supplemental, DEC Technical, ISO Latin-1 and soft fonts (Private Use Area characters).
+- **Colour** (`color.rs`) holds the VT525 colour map and assignments and resolves a cell's
+  renditions to colours; the colour mode in effect when a character is written is kept with it.
+- **VT500 Set-Up** (`terminal/vt520.rs`) keeps host-selectable settings and the VT500 private
+  modes for reporting.
 - **Configuration** (`Config`) holds the model and Set-Up values; `Extensions` holds opt-in xterm
   behaviour.
 
@@ -52,3 +56,5 @@ current modes.
 
 Code is MIT OR Apache-2.0; `cargo deny` allows only permissive dependencies. Fonts are SIL OFL.
 Test tools under other licences (vttest, esctest2) are downloaded at test time, never vendored.
+The VT500 character set tables are generated from xterm's transcriptions under its MIT-style
+licence; see `THIRD-PARTY.md`.

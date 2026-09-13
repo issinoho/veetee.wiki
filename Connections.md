@@ -12,6 +12,9 @@ your login shell.
 | `--serial DEVICE` | A serial line such as `/dev/ttyUSB0` |
 | `--port PORT` | TCP port for `--telnet` or `--ssh` |
 
+Add `--sessions 2` to open two sessions to the same destination in one split window (see
+[[Using veetee]]).
+
 Telnet, SSH and serial windows **stay open when the connection closes**, so you can still read and
 copy the final screen. Local shells and commands close their window when they exit.
 
