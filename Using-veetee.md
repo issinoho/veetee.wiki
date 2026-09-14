@@ -6,11 +6,51 @@ The terminal page is drawn like a DEC CRT, with the proportions of the model's s
 fonts, dot stretching and scan lines. The window menu has:
 
 - **Phosphor** — white (P4), green (P1) or amber (P3); `--phosphor` chooses it at start
+- **Screen** — Glow, Afterglow, Curved Screen and Visible Bell (see below)
+- **Set-Up** — the terminal's Set-Up screens, as F3 (see [[Set-Up]])
 - **Open Second Session** — a second connection to the same destination (see below)
 - **Mark Checkpoint** — a named point in the session recording (see [[Connections]])
 - **Keyboard Map…** — the keymap editor (see [[Keyboard]])
 - **Full Screen**
 - **About veetee**
+
+## CRT effects
+
+The *Screen* section of the window menu switches the effects, and veetee remembers the choice
+(`appearance.conf` in the configuration directory):
+
+- **Glow** (on) — a soft halo of light around lit dots.
+- **Afterglow** (on) — lit phosphor fades out rather than switching off at once, for as long as the
+  phosphor's persistence: briefly for P4 white, longer for P1 green and P3 amber.
+- **Curved Screen** (off) — the picture bends like the face of a tube, darker in the corners.
+- **Visible Bell** (off) — "Bell" flashes on the status line when the bell sounds.
+
+Scan lines and dot stretching are always drawn. On a slow or software-only OpenGL, turning Glow,
+Afterglow and Curved Screen off makes drawing cheaper.
+
+The **CRT saver** blanks the screen when nothing has been typed or received for a while — 30
+minutes on a VT420, or the time the host chose on a VT500 — if CRT Saver is on in Global Set-Up.
+Any key wakes it (that key is not sent).
+
+## Sound
+
+- **Keyclick** — a short 2 ms beep for each key that sends something or acts.
+- **Warning bell** — a 125 ms beep when the host sends BEL.
+- **Margin bell** — the same beep when typing brings the cursor eight columns from the right
+  margin (off at the factory).
+- **Tones** — VT520 hosts can play notes C5 to C7 (DECPS); they play one after another.
+
+The volumes (high, low or off) are in Keyboard Set-Up, and hosts can change them. Sound uses the
+default audio output; without one, the desktop bell stands in for the warning bell.
+
+## Scrolling
+
+With smooth scroll (Display Set-Up, or the host's DECSCLM), each line glides into place at DEC
+speed — **Smooth-2** at nine lines a second, **Smooth-4** at eighteen — and output from the host
+waits meanwhile, just as a real terminal holds the host back with flow control. A VT420 and VT510
+power up in smooth scroll, as their manuals document; the VT520 and VT525 in jump scroll. For
+fast output (long `TYPE` or `DIRECTORY` listings) choose **Jump Scroll** in Display Set-Up and
+**Save**.
 
 ## Fonts and screen proportions
 
@@ -86,6 +126,4 @@ Ctrl+F5 (or Ctrl+Break) sends the answerback message.
 
 ## Not yet available
 
-Set-Up (F3) and Print Screen (F2) show a notice for now; the bell, key click and DECPS tones are
-not played yet, and there is no smooth scrolling or CRT glow. These are the rest of milestone M7;
-see [[Roadmap]].
+Print Screen (F2) and the printer port are not available yet; see [[Roadmap]].

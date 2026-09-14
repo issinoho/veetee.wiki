@@ -47,6 +47,8 @@ disable the copy and paste keys (DECELF).
 | Shift + | − (minus) |
 | 0–9, ., Enter | 0–9, ., Enter |
 
+Keys click as they do on the terminal; the volume is in Keyboard [[Set-Up]].
+
 PF1 is the EDT and EVE **Gold** key; PF2 is EDT's **Help**. The keypad works the same whether
 Num Lock's light is on or off. If your keyboard has no numeric keypad, bind PF1–PF4 to other keys
 in the Keyboard Map window.

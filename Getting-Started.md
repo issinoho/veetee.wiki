@@ -26,7 +26,7 @@ See [[Releases]] for checksums and details.
 On Linux:
 
 ```sh
-sudo apt install libgtk-4-dev libadwaita-1-dev   # Ubuntu / Debian
+sudo apt install libgtk-4-dev libadwaita-1-dev libasound2-dev   # Ubuntu / Debian (ALSA for sound)
 git clone https://github.com/issinoho/veetee.git
 cd veetee
 cargo build --release -p veetee

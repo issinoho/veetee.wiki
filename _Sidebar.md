@@ -5,6 +5,7 @@
 - [[Windows]]
 - [[Connections]]
 - [[Using veetee]]
+- [[Set-Up]]
 - [[Keyboard]]
 - [[OpenVMS]]
 - [[Troubleshooting]]

@@ -53,6 +53,8 @@ veetee follows DEC documentation (the programmer references and DEC STD 070) and
 Set-Up defaults, even where xterm and other emulators differ. For example:
 
 - Autowrap is **off** at power-up and after a soft reset.
+- A VT420 and VT510 scroll **smoothly** at power-up; the VT520 and VT525 jump-scroll.
+- Keys click and BEL beeps, at the factory volumes.
 - Backspace sends DEL.
 - SU and SD pan through page memory rather than scrolling.
 - DECSC/DECRC save and restore the autowrap setting.

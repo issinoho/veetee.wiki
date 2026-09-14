@@ -9,9 +9,9 @@ fuzzed and driven by scripts.
 | `vt-core` | The terminal: page memory, cells and line sizes, modes, margins, character sets, soft fonts, UDKs, status line, macros, reports, DEC keyboard encoding, selection text |
 | `vt-keyboard` | The TOML keymap (`keymap.rs`, built-in `default.toml`): GDK key symbols → LK401 keys and local functions; PC key positions → LK411 stations |
 | `vt-fonts` | Original bitmap fonts in a text format, their parser, font sets per terminal family and the stroke-preserving resampler |
-| `vt-render` | OpenGL renderer: page layout on the model's raster, instanced cell quads, glyph and soft-font atlases, CRT effects |
+| `vt-render` | OpenGL renderer: page layout on the model's raster, instanced cell quads, glyph and soft-font atlases, smooth-scroll clipping, and the post-processing pass for glow, afterglow and curvature (`postfx.rs`) |
 | `vt-transport` | `Transport` trait; local PTY (ConPTY on Windows), serial (termios or Win32), Telnet, SSH (OpenSSH client) |
-| `veetee` | GTK4/libadwaita application: a window holds one or two sessions (`workspace.rs`), each drawn by a terminal view; keymap editor |
+| `veetee` | GTK4/libadwaita application: a window holds one or two sessions (`workspace.rs`), each drawn by a terminal view; Set-Up overlay and saved settings (`setup_store.rs`), sound synthesis (`sound.rs`, cpal), keymap editor, appearance preferences |
 | `vt-headless` | Script runner, recording replay and parser tracer used by the conformance suites |
 | `xtask` | `cargo xtask vttest`, `esctest`, `openvms` and `dist` |
 | `packaging/windows` | Bundles the Windows zip with the GTK runtime from MSYS2 |
@@ -54,6 +54,12 @@ recording (`recording.rs`), which `vt-headless replay` plays back.
   renditions to colours; the colour mode in effect when a character is written is kept with it.
 - **VT500 Set-Up** (`terminal/vt520.rs`) keeps host-selectable settings and the VT500 private
   modes for reporting.
+- **Set-Up** (`setup.rs`, `terminal/setup.rs`) holds every Set-Up feature, reads and applies them,
+  and draws the VT420 Set-Up screens as terminal output for a scratch terminal; saved features in
+  `Config::setup` are the power-up settings.
+- **Smooth scroll**: in DECSCLM mode `Terminal::advance_paced` stops after each line that scrolls;
+  the session's I/O thread records the scroll for the renderer to animate and waits the line's
+  time before processing more host output.
 - **Key programming** (`keyprog.rs`) stores DECPFK/DECPAK definitions by LK411 key station in
   the VT520's 768 bytes of key memory.
 - **Configuration** (`Config`) holds the model and Set-Up values; `Extensions` holds opt-in xterm

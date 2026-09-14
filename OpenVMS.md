@@ -87,4 +87,6 @@ If a screen does not look right, please
 - If DCL line editing or EDT keys behave oddly, check `SHOW TERMINAL` for the device type and
   whether `ANSI_CRT`, `DEC_CRT` (2–4) and `EIGHT_BIT` are set.
 - Hold Screen (F1) holds output without losing any, which is handy for long `TYPE` output.
+- The default VT420 scrolls smoothly, which makes long output slow; choose Jump Scroll in Display
+  [[Set-Up]] and Save if you prefer speed.
 - Double-click selects a whole file specification, ready to paste into a command.

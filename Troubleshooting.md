@@ -13,6 +13,25 @@
 - **Windows: a missing DLL**: keep the `bin`, `lib` and `share` folders of the zip together;
   `veetee.exe` cannot be copied out on its own.
 
+## Output is slow
+
+A VT420 (the default model) scrolls smoothly at nine lines a second, as the hardware did, and holds
+the host back meanwhile. Open [[Set-Up]] (F3) → Display, choose **Jump Scroll**, then **Save** in
+the Set-Up Directory.
+
+## No sound, or too much
+
+- Keys click and the bell beeps by default, as on a DEC terminal. Turn the keyclick and bells down
+  or off in Keyboard Set-Up (F3) and Save.
+- veetee uses the default audio output; check that one is set in the desktop's sound settings.
+  Without one, veetee reports "no sound" when it starts and uses the desktop bell.
+- Building from source on Linux needs `libasound2-dev`.
+
+## Drawing is slow
+
+Glow, afterglow and the curved screen add a post-processing pass. On a slow or software-only
+OpenGL (some virtual machines), switch them off under *Screen* in the window menu.
+
 ## Serial port: permission denied or busy
 
 - Linux: join the `dialout` group (`sudo usermod -aG dialout $USER`) and log in again.
