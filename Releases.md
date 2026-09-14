@@ -41,12 +41,15 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
      tarball and `.deb` with `cargo xtask dist`;
-   - **windows** builds with MSYS2, signs the executables when the repository has a code-signing
-     certificate (see `packaging/windows/SIGNING.md`), and bundles the zip with
-     `packaging/windows/bundle.sh`;
+   - **windows** builds with MSYS2 and bundles the zip with `packaging/windows/bundle.sh`;
    - **flatpak** builds the Flatpak bundle from `packaging/flatpak` in the GNOME 50 container;
    - **publish**, once all succeed, writes `SHA256SUMS` and publishes the GitHub release with the
      changelog section as its notes.
+
+5. On a Windows computer signed in to Certum SimplySign, sign the published Windows build:
+   `pwsh -File packaging\windows\sign-release.ps1 -Version VERSION`. It signs `veetee.exe` and
+   `vt-headless.exe`, rebuilds the zip with identical contents and replaces it and `SHA256SUMS` on
+   the release; see `packaging/windows/SIGNING.md`.
 
 After changing dependencies, regenerate the Flatpak's offline crate list with
 `flatpak-cargo-generator.py Cargo.lock -o packaging/flatpak/cargo-sources.json` (from
