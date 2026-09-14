@@ -20,7 +20,7 @@ Each [release](https://github.com/issinoho/veetee/releases) has:
 - `veetee-VERSION-x86_64.flatpak` — for any Linux distribution with Flatpak (from the release after
   0.8.0):
   ```sh
-  flatpak install --user ./veetee-0.9.0-x86_64.flatpak
+  flatpak install --user ./veetee-VERSION-x86_64.flatpak
   flatpak run com.issinoho.Veetee
   ```
   It needs the GNOME runtime from [Flathub](https://flathub.org/setup), which `flatpak install`
