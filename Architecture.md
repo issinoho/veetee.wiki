@@ -37,6 +37,16 @@ with OpenGL. Keys go through `vt-keyboard` into `Terminal::key`, which encodes t
 current modes, or into a host-programmed definition when the VT520 key programming
 (`keyprog.rs`) has one for that key position.
 
+Printable text is written a run at a time when that is exactly what writing it a character at a
+time would do (ASCII or DEC Special Graphics in GL, no insert mode, national mode or single shift,
+and no character reaching the margin); scrolled lines reuse memory. The terminal model handles
+about 100 MB/s of plain text; `cargo run --release -p vt-core --example terminal_throughput`
+measures it.
+
+The view keeps assistive technologies informed through `view/area.rs`, a `GtkGLArea` subclass
+implementing `GtkAccessibleText`: its text is the screen's lines, its caret the cursor, and at most
+ten times a second it reports what changed as removed and inserted text.
+
 With `--record`, the I/O thread also writes each read, reply and checkpoint to a `.vtrec`
 recording (`recording.rs`), which `vt-headless replay` plays back.
 

@@ -19,6 +19,7 @@ listed in [CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.
 |------|----------|
 | `veetee_VERSION-1_amd64.deb` | Debian/Ubuntu package: `/usr/bin/veetee`, `/usr/bin/vt-headless`, desktop entry, documentation |
 | `veetee-VERSION-x86_64-linux.tar.gz` | `bin/veetee`, `bin/vt-headless`, desktop entry, licences, README, CHANGELOG |
+| `veetee-VERSION-x86_64.flatpak` | Flatpak bundle for any distribution (GNOME 50 runtime), from the release after 0.8.0 |
 | `veetee-VERSION-x86_64-windows.zip` | `bin\veetee.exe`, `bin\vt-headless.exe`, the GTK 4 and libadwaita runtime, licences, README |
 | `SHA256SUMS` | Checksums of the files above |
 
@@ -27,7 +28,8 @@ sha256sum -c SHA256SUMS --ignore-missing
 sudo apt install ./veetee_0.8.0-1_amd64.deb
 ```
 
-The Linux binaries are built on Ubuntu 24.04 and need GTK 4.12+ and libadwaita 1.5+ at run time.
+The Linux binaries are built on Ubuntu 24.04 and need GTK 4.14+ and libadwaita 1.5+ at run time.
+The Debian package and tarball include the application icon and AppStream metadata.
 The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or later; see [[Windows]].
 
 ## Making a release
@@ -38,9 +40,17 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
      tarball and `.deb` with `cargo xtask dist`;
-   - **windows** builds with MSYS2 and bundles the zip with `packaging/windows/bundle.sh`;
-   - **publish**, once both succeed, writes `SHA256SUMS` and publishes the GitHub release with the
+   - **windows** builds with MSYS2, signs the executables when the repository has a code-signing
+     certificate (see `packaging/windows/SIGNING.md`), and bundles the zip with
+     `packaging/windows/bundle.sh`;
+   - **flatpak** builds the Flatpak bundle from `packaging/flatpak` in the GNOME 50 container;
+   - **publish**, once all succeed, writes `SHA256SUMS` and publishes the GitHub release with the
      changelog section as its notes.
+
+After changing dependencies, regenerate the Flatpak's offline crate list with
+`flatpak-cargo-generator.py Cargo.lock -o packaging/flatpak/cargo-sources.json` (from
+[flatpak-builder-tools](https://github.com/flatpak/flatpak-builder-tools)); the CI Flatpak job
+fails if it is out of date.
 
 `cargo xtask dist` builds the Linux files locally under `target/dist/` (the `.deb` needs
 `cargo install cargo-deb`); `packaging/windows/bundle.sh` does the same for Windows in an MSYS2

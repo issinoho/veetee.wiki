@@ -41,6 +41,22 @@ OpenGL (some virtual machines), switch them off under *Screen* in the window men
 - Windows: use the name Device Manager shows under *Ports (COM & LPT)*, e.g. `--serial COM3`.
 - Garbled text usually means a speed or parity mismatch; see [[Connections]].
 
+## Flatpak
+
+- **"flatpak-spawn: command not found" or a shell that exits at once**: the Flatpak runs shells,
+  commands and `ssh` on the host through the Flatpak portal; check that `flatpak-portal` and
+  `flatpak-session-helper` are running (they start with the desktop session).
+- **Saved connections or Set-Up are missing**: the Flatpak keeps its own settings in
+  `~/.var/app/com.issinoho.Veetee/config/veetee`; copy files from `~/.config/veetee` if you used
+  another package before.
+- **Serial port not found**: the Flatpak can open devices in `/dev`, but still needs the
+  `dialout` group membership described above.
+
+## Screen readers
+
+The terminal is exposed through AT-SPI as a *terminal*. If Orca says nothing, check that
+accessibility is on in the desktop settings and that `GTK_A11Y` is not set to `none`.
+
 ## Keys do not do what the host expects
 
 - On OpenVMS run `SET TERMINAL/INQUIRE` and check `SHOW TERMINAL` (see [[OpenVMS]]).

@@ -32,7 +32,8 @@ scrolling at DEC speed and a CRT look with glow, afterglow and an optional curve
 **0.7.1** completes M7: the VT500 models have their own menu Set-Up, Display Controls shows control characters, and
 the fonts are hand-drawn for 48-line screens and for Greek, Cyrillic and Hebrew in 132 columns.
 **0.8.0** starts M8 with saved connections, session logs, a searchable history and copy and paste
-that translate DEC characters.
+that translate DEC characters. Since then veetee works with screen readers, processes output about
+three times faster, and builds as a Flatpak.
 Features so far:
 
 - The VT100/VT102/VT52, VT220/VT320, VT420 and VT510/VT520/VT525 feature sets, including VT525

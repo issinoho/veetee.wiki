@@ -138,6 +138,13 @@ the history and the page, ignoring case, newest first: **Enter** finds the next 
 **Shift+Enter** the next newer, and **Esc** closes the bar. Each match is highlighted and brought
 onto the screen, and it stays in view while output continues.
 
+## Accessibility
+
+Screen readers such as Orca see the terminal as a *terminal* named "Terminal". They can read the
+lines on the screen — or Set-Up, while it is open — word by word or line by line, and the caret
+follows the cursor. New output and typed characters are announced as they appear: when the screen
+scrolls, only the new lines are reported, not the whole screen.
+
 ## Answerback
 
 Ctrl+F5 (or Ctrl+Break) sends the answerback message.

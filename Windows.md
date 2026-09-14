@@ -13,8 +13,9 @@ registry.
 3. Run `bin\veetee.exe`, or make a shortcut to it with the options you want, such as
    `bin\veetee.exe --telnet vms1`.
 
-The build is not code-signed yet, so SmartScreen may ask before the first run (*More info* →
-*Run anyway*).
+Releases are code-signed once the project has a signing certificate; until then SmartScreen may
+ask before the first run (*More info* → *Run anyway*). To check a build, open `bin\veetee.exe`'s
+*Properties* → *Digital Signatures*.
 
 ## What works
 

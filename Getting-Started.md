@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- **Linux** with a Wayland or X11 desktop, GTK 4.12 or later and libadwaita 1.5 or later
+- **Linux** with a Wayland or X11 desktop, GTK 4.14 or later and libadwaita 1.5 or later
 - or **Windows 10** version 1809 or later, 64-bit (GTK is included in the download)
 - OpenGL 3.3
 - To build from source: a recent stable Rust toolchain
@@ -17,9 +17,35 @@ Each [release](https://github.com/issinoho/veetee/releases) has:
   ```
 - `veetee-VERSION-x86_64-linux.tar.gz` — unpack anywhere and run `bin/veetee`; GTK 4 and
   libadwaita must already be installed (`sudo apt install libgtk-4-1 libadwaita-1-0`).
+- `veetee-VERSION-x86_64.flatpak` — for any Linux distribution with Flatpak (from the release after
+  0.8.0):
+  ```sh
+  flatpak install --user ./veetee-0.9.0-x86_64.flatpak
+  flatpak run com.issinoho.Veetee
+  ```
+  It needs the GNOME runtime from [Flathub](https://flathub.org/setup), which `flatpak install`
+  fetches. See [Flatpak](#flatpak) below.
 - `veetee-VERSION-x86_64-windows.zip` — unzip anywhere and run `bin\veetee.exe`. See [[Windows]].
 
 See [[Releases]] for checksums and details.
+
+### Flatpak
+
+The Flatpak runs in a sandbox, with these differences from the other packages:
+
+- **Local shells, `--command` and `--ssh` run on the host** through `flatpak-spawn --host`, so
+  they use your own login shell, files, `PATH` and `~/.ssh`. Telnet and serial lines are handled
+  inside veetee as usual.
+- **Settings are separate**: saved connections, Set-Up and the keymap are kept in
+  `~/.var/app/com.issinoho.Veetee/config/veetee` rather than `~/.config/veetee`.
+- **Files**: logs and recordings can be written anywhere in your home folder.
+
+To build it yourself:
+
+```sh
+flatpak install --user flathub org.gnome.Sdk//50 org.freedesktop.Sdk.Extension.rust-stable//25.08
+flatpak-builder --user --install --force-clean build packaging/flatpak/com.issinoho.Veetee.yml
+```
 
 ## Build from source
 
