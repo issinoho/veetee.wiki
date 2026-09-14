@@ -26,8 +26,8 @@ available only as an explicit option.
 
 ## Status
 
-Release **0.6.0** completed milestone M6 apart from the OpenVMS acceptance recordings. Since then
-milestone M7 has added the Set-Up screens (F3), sound (bells, keyclick and DECPS tones), smooth
+Release **0.6.0** completed milestone M6 apart from the OpenVMS acceptance recordings, and release
+**0.7.0** milestone M7, which added the Set-Up screens (F3), sound (bells, keyclick and DECPS tones), smooth
 scrolling at DEC speed and a CRT look with glow, afterglow and an optional curved screen.
 Features so far:
 

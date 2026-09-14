@@ -6,7 +6,8 @@ Releases are published on the [GitHub releases page](https://github.com/issinoho
 
 Until 1.0 the minor version follows the newest milestone reached: **0.3.0** is milestone M3
 (VT420), **0.4.0** is M4 (VT510/VT520/VT525), **0.6.0** is M6 (keyboard and DEC applications, with
-the first M7 fonts and the first Windows build), and 1.0.0 is the finished M8. 0.5 is left for
+the first M7 fonts and the first Windows build), **0.7.0** is M7 (Set-Up, sound, smooth scroll and
+the CRT look), and 1.0.0 is the finished M8. 0.5 is left for
 M5's remaining connections. Patch releases (0.6.1, …) fix bugs between milestones. Changes are
 listed in [CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.md).
 
@@ -21,7 +22,7 @@ listed in [CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
-sudo apt install ./veetee_0.6.0-1_amd64.deb
+sudo apt install ./veetee_0.7.0-1_amd64.deb
 ```
 
 The Linux binaries are built on Ubuntu 24.04 and need GTK 4.12+ and libadwaita 1.5+ at run time.
@@ -31,7 +32,7 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 
 1. Update `version` in the workspace `Cargo.toml` and the workspace dependency versions.
 2. Move the *Unreleased* notes in `CHANGELOG.md` under a heading for the new version.
-3. Commit, then tag and push: `git tag -a v0.6.0 -m "veetee 0.6.0" && git push origin v0.6.0`.
+3. Commit, then tag and push: `git tag -a v0.7.0 -m "veetee 0.7.0" && git push origin v0.7.0`.
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
      tarball and `.deb` with `cargo xtask dist`;
