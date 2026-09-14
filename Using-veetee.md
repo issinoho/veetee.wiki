@@ -119,7 +119,24 @@ output back without losing any of it. Press the key again to continue.
 - Both are also on the **right-click** menu.
 
 DEC line-drawing and special characters are copied as their Unicode equivalents. Lines that were
-joined by autowrap are copied without a line break.
+joined by autowrap are copied without a line break. Text can be selected in the history too, and a
+selection stays with its text as output scrolls.
+
+Pasted text is sent as if typed, through the character sets the host is using. Line breaks become
+Return, tabs are kept and other control characters are dropped. Characters those sets cannot send
+are replaced by the nearest they can: typographic quotes, dashes and `…` by ASCII, accented letters
+without an encoding by the plain letter (ł by l), `€` by `EUR`, and anything else by `?`.
+
+## History and search
+
+Lines that scroll off the top of the page are kept (10,000 of them). The **mouse wheel** or
+**Shift+PgUp** and **Shift+PgDn** move the screen back through them, as a VT520 reviews previous
+lines. Typing, or new output from the host, returns to the page.
+
+**Find…** in the window menu (**Ctrl+Shift+F**) opens a find bar over the terminal. It searches
+the history and the page, ignoring case, newest first: **Enter** finds the next older match,
+**Shift+Enter** the next newer, and **Esc** closes the bar. Each match is highlighted and brought
+onto the screen, and it stays in view while output continues.
 
 ## Answerback
 

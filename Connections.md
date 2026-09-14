@@ -15,6 +15,53 @@ your login shell.
 Add `--sessions 2` to open two sessions to the same destination in one split window (see
 [[Using veetee]]).
 
+## Saved connections
+
+**Connections…** in the window menu lists saved connections. Open one in a new window with its
+arrow button, or add, edit and delete them; **Save as Connection…** saves the current window's
+connection. Each has a name, a type (Telnet, SSH, serial line, local shell or command) with its
+host, port, device or command, serial line settings, the terminal model, phosphor, one or two
+sessions, and optionally a log file.
+
+They are kept in `~/.config/veetee/profiles.toml` (`%LOCALAPPDATA%\veetee\profiles.toml` on
+Windows), which can be edited by hand:
+
+```toml
+[[profile]]
+name = "vms1"
+connection = "telnet"         # shell, command, telnet, ssh or serial
+host = "vms1"
+model = "vt420"
+phosphor = "green"
+log = "~/logs/vms1-%Y%m%d.log"
+log-timestamps = true
+
+[[profile]]
+name = "console"
+connection = "serial"
+device = "/dev/ttyUSB0"
+baud = 9600
+parity = "n"                  # n e o m s
+flow = "x"                    # x (XON/XOFF), h (RTS/CTS), n
+```
+
+`veetee --profile vms1` opens one from the command line; options given with it override it (for
+example `--profile vms1 --model vt520`). `veetee --list-profiles` lists them. A window opened
+from a saved connection is titled with its name.
+
+## Logging a session
+
+**Log to File…** in the window menu writes the active session's text to a file as it arrives,
+until it is chosen again. The log holds the characters as the terminal shows them — DEC line
+drawing and national characters as Unicode — with a line break for each new line; the status line
+is left out. **Timestamp Log Lines** starts each line with the date and time.
+
+| Option | Does |
+|--------|------|
+| `--log FILE` | Adds the session's text to FILE; `~` and `%Y %m %d %H %M %S` are expanded |
+| `--log-timestamps` | Starts each logged line with the date and time |
+| `--log-raw` | Logs the host's bytes exactly as received instead |
+
 Telnet, SSH and serial windows **stay open when the connection closes**, so you can still read and
 copy the final screen. Local shells and commands close their window when they exit.
 

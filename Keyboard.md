@@ -74,6 +74,8 @@ keyboard follows the national layout.
 | Ctrl+↑ / Ctrl+↓ | Pan the view one line through page memory |
 | Ctrl+End / Ctrl+Page Down | Pan to the previous / next page |
 | Ctrl+Shift+M | Mark a checkpoint in the session recording |
+| Shift+PgUp, Shift+PgDn | Review the history |
+| Ctrl+Shift+F | Find in the history |
 
 ## Ctrl, Alt and Shift with DEC keys
 
