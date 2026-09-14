@@ -29,6 +29,8 @@ available only as an explicit option.
 Release **0.6.0** completed milestone M6 apart from the OpenVMS acceptance recordings, and release
 **0.7.0** milestone M7, which added the Set-Up screens (F3), sound (bells, keyclick and DECPS tones), smooth
 scrolling at DEC speed and a CRT look with glow, afterglow and an optional curved screen.
+**0.7.1** completes M7: the VT500 models have their own menu Set-Up, Display Controls shows control characters, and
+the fonts are hand-drawn for 48-line screens and for Greek, Cyrillic and Hebrew in 132 columns.
 Features so far:
 
 - The VT100/VT102/VT52, VT220/VT320, VT420 and VT510/VT520/VT525 feature sets, including VT525
@@ -37,7 +39,7 @@ Features so far:
   VT520 key programming.
 - Session recordings that replay through the emulator as tests.
 - Original fonts drawn on DEC's own character cells: 10×16 and 6×16 dots on the VT420 and VT500
-  series, with Greek, Hebrew and Cyrillic.
+  series, with Greek, Hebrew and Cyrillic, and 10×8 and 6×8 for 48-line screens.
 - Telnet, SSH, serial and local connections on Linux and Windows.
 - VT420-style Set-Up with saved power-up settings, sounds, smooth scroll and CRT effects.
 

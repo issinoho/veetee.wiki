@@ -63,8 +63,9 @@ Each model family draws with fonts on its own character cells, like the hardware
 
 The VT420 cell sizes are those of EK-VT420-RM table 5-5. The 10×16 and 6×16 fonts are drawn by hand
 and cover DEC Special Graphics, Supplemental and Technical, ISO Latin-1, Latin-2 and Latin-5,
-Turkish, Greek, Hebrew and Cyrillic; the smaller cells are resampled from them so that separate
-strokes stay separate. 132-column mode switches to the narrow font rather than squeezing the wide
+Turkish, Greek, Hebrew and Cyrillic in both widths. 36-line screens use the 10×10 font, and
+48-line screens hand-drawn 10×8 and 6×8 ASCII; other characters on the smaller cells are resampled
+from the larger fonts so that separate strokes stay separate. 132-column mode switches to the narrow font rather than squeezing the wide
 one, and a 36- or 48-line screen keeps the page width and uses shorter cells.
 
 Double-width and double-height lines are drawn by doubling dots, and soft fonts (DECDLD) are drawn

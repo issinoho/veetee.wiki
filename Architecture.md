@@ -68,7 +68,9 @@ recording (`recording.rs`), which `vt-headless replay` plays back.
 ## Fonts and rendering
 
 A `FontSet` holds every face a terminal family shows: for the VT420 family, hand-drawn 10×16 and
-6×16 fonts for 24-line screens, and 10×10, 6×10, 10×8 and 6×8 faces for 36 and 48 lines. Faces
+6×16 fonts for 24-line screens, the 10×10 font and a derived 6×10 face for 36 lines, and hand-drawn
+10×8 and 6×8 ASCII for 48 lines. Display Controls symbols are generated for every cell size from a
+3×5 dot alphabet (`controls.rs`). Faces
 without a hand-drawn glyph take one resampled from a larger face: each axis merges neighbouring dot
 columns or rows, choosing per glyph the grouping that keeps separate strokes separate, while line
 drawing uses a fixed grouping so it still joins across cells. The renderer uploads all faces into

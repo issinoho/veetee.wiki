@@ -17,7 +17,8 @@
 
 A VT420 (the default model) scrolls smoothly at nine lines a second, as the hardware did, and holds
 the host back meanwhile. Open [[Set-Up]] (F3) → Display, choose **Jump Scroll**, then **Save** in
-the Set-Up Directory.
+the Set-Up Directory. On a VT500 model choose Display → Scrolling mode → **Jump**, then **Save
+settings**.
 
 ## No sound, or too much
 
