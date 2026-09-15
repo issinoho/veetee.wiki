@@ -40,6 +40,8 @@ signed version (*More info* → *Run anyway*) until the download has built a rep
   Hosts reached with Telnet, SSH or a serial port talk to veetee directly, exactly as on Linux.
 - **Host-programmed keys (DECPAK)** are matched by key position using Windows virtual-key codes,
   which assume a US layout; on layouts such as AZERTY a programmed letter key may land elsewhere.
+- **The keypad Enter key cannot send DEC ENTER**, because GTK gives it the same key symbol as
+  Return. Bind `kp-enter` to another key in the Keyboard Map window ([[Keyboard]]).
 - **OpenGL** comes from the graphics driver. Very old drivers, remote desktop sessions and some
   virtual machines offer only OpenGL 1.1; veetee then cannot draw (see [[Troubleshooting]]).
 
