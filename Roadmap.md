@@ -10,7 +10,10 @@
 | M5 Transports | PTY, serial, Telnet, SSH ✅ (Linux and Windows); RFC 2217 to terminal servers; LAT (clean-room implementation) | Partly done |
 | M6 Keyboard and DEC applications | TOML keymap and LK401 keymap editor ✅; DECFNK modified keys ✅; VT520 key programming (DECPFK, DECPAK, DECCKD and reports) ✅; session recordings and replay ✅; OpenVMS acceptance recordings of FMS, DECforms, EDT, EVE/TPU, MAIL, SMG$, `SET TERMINAL/INQUIRE`; PCTerm and key position reports | Mostly done (0.6.0) |
 | M7 Fonts and look | Fonts on DEC character cells for every model and width, with Greek, Hebrew and Cyrillic ✅; VT420 Set-Up screens with saved settings ✅; bells, keyclick and DECPS tones ✅; smooth scroll at DEC speed ✅; glow, afterglow, curved screen, CRT saver and visible bell ✅ (0.7.0); VT500 menu Set-Up, Display Controls, hand-drawn 132-column Greek/Cyrillic/Hebrew and 48-line faces ✅ (0.7.1) | ✅ |
-| M8 Polish and 1.0 | Saved connections and the Connections window ✅; session logs with timestamps ✅; history review and search ✅; copy and paste with DEC↔Unicode translation ✅ (0.8.0); screen reader support ✅; throughput tuning ✅; Flatpak bundle ✅ (0.8.1); signed Windows builds with Certum SimplySign ✅ | In progress (0.8.1) |
+| M8 Polish and 1.0 | Saved connections and the Connections window ✅; session logs with timestamps ✅; history review and search ✅; copy and paste with DEC↔Unicode translation ✅ (0.8.0); screen reader support ✅; throughput tuning ✅; Flatpak bundle ✅ (0.8.1); signed Windows builds with Certum SimplySign ✅ (0.8.1–0.8.5); deciding on 1.0; Flathub submission | Planned work done |
+
+Before 1.0 the remaining work is RFC 2217 and LAT (M5) and the OpenVMS acceptance recordings (M6).
+The detailed working roadmap is [docs/ROADMAP.md](https://github.com/issinoho/veetee/blob/main/docs/ROADMAP.md).
 
 ## Platforms
 
