@@ -12,8 +12,9 @@ veetee --serial /dev/ttyUSB0          # console or terminal port, 9600 8N1 XON/X
 veetee --serial COM3                  # the same from Windows
 ```
 
-Telnet sessions negotiate binary mode, so 8-bit controls and DEC Multinational characters work.
-See [[Connections]].
+Telnet sessions are 7-bit unless you ask for more: OpenVMS answers the Telnet BINARY option by
+putting the terminal in PASSALL, where DELETE stops erasing and DCL command recall goes with it.
+Add `--telnet-binary` for 8-bit controls on a host that handles them. See [[Connections]].
 
 ## Terminal characteristics
 

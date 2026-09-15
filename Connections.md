@@ -69,9 +69,14 @@ copy the final screen. Local shells and commands close their window when they ex
 
 veetee has its own Telnet client. It negotiates:
 
-- **BINARY**, so 8-bit DEC control characters and the DEC Multinational set pass unchanged
 - **TERMINAL-TYPE** — the model name, e.g. `VT420`
 - **NAWS** window size, **SUPPRESS-GO-AHEAD**, **ECHO** and terminal speed
+- **BINARY**, for 8-bit DEC control characters and the DEC Multinational set, but only when asked
+
+BINARY is offered with `--telnet-binary`, or `telnet-binary = true` in a saved connection, because
+OpenVMS answers it by putting the terminal in PASSALL: the driver passes input through untouched,
+so DELETE stops erasing and DCL command recall goes with it. A host that proposes BINARY itself is
+still answered. `SET TERMINAL/INTERACTIVE` undoes an earlier session's PASSALL.
 
 F5 (Break) sends a Telnet BREAK.
 
