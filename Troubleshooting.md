@@ -60,6 +60,8 @@ accessibility is on in the desktop settings and that `GTK_A11Y` is not set to `n
 ## Keys do not do what the host expects
 
 - On OpenVMS run `SET TERMINAL/INQUIRE` and check `SHOW TERMINAL` (see [[OpenVMS]]).
+- Over SSH that inquiry does nothing: OpenVMS never asks, and leaves the `_FTAn:` device a
+  VT102. Set `/DEVICE_TYPE` by hand in `LOGIN.COM` ([[OpenVMS]]).
 - Your desktop may take F-keys or Ctrl+Shift shortcuts for itself; check the desktop keyboard
   shortcuts, or move the binding in the Keyboard Map window.
 - The keypad follows the LK401 layout: Num Lock is PF1, keypad `/` is PF2 ([[Keyboard]]).

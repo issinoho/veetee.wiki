@@ -32,6 +32,36 @@ reply. To make this permanent, put `SET TERMINAL/INQUIRE` in `LOGIN.COM`, guarde
 With `--model vt520` or `--model vt525` the reply identifies a VT500-series terminal instead, for
 applications that use VT500 features such as colour.
 
+### SSH sessions need the device type set by hand
+
+`/INQUIRE` only reaches a terminal over Telnet, on the `_TNAn:` devices. On the pseudo-terminals
+an SSH server creates, `_FTAn:`, it is silent: OpenVMS sends no Device Attributes request at all,
+so there is nothing for veetee to answer, and the terminal type SSH carries in its `pty-req` is
+ignored as well. The device keeps the type it was created with — a VT102 on OpenVMS V8.4-2L3 with
+TCP/IP Services — and `SHOW TERMINAL` then reports `No Eightbit`, `No Soft Characters` and none of
+`DEC_CRT2`, `DEC_CRT3` or `DEC_CRT4`, whatever model veetee is set to.
+
+Set the type explicitly for those devices in `LOGIN.COM`, so Telnet sessions go on configuring
+themselves:
+
+```
+$ tt = F$GETDVI("TT","DEVNAM")
+$ IF F$LOCATE("FTA",tt) .LT. F$LENGTH(tt) THEN -
+      SET TERMINAL/DEVICE_TYPE=VT400_Series
+```
+
+Use `VT500_Series` with `--model vt520` or `--model vt525`. If `SHOW TERMINAL` still shows a
+characteristic off that the model has, add it: `/EIGHT_BIT`, `/SOFT_CHARACTERS`, `/DEC_CRT4`.
+
+To see which of the two is happening on your own system, record a login and look for the request:
+
+```sh
+veetee --record inquire.vtrec --ssh system@vms1
+```
+
+Over Telnet the recording holds an `H` line carrying `ESC [ c` and the `R` line answering it, for
+a VT420 `ESC [ ? 64;1;2;6;7;8;9;15;18;21 c`. Over SSH it has neither, and no `R` lines at all.
+
 You can also set characteristics explicitly:
 
 ```
