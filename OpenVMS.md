@@ -48,11 +48,17 @@ themselves:
 ```
 $ tt = F$GETDVI("TT","DEVNAM")
 $ IF F$LOCATE("FTA",tt) .LT. F$LENGTH(tt) THEN -
-      SET TERMINAL/DEVICE_TYPE=VT400_Series
+      SET TERMINAL/DEVICE_TYPE=VT400_Series/PRINTER_PORT
 ```
 
-Use `VT500_Series` with `--model vt520` or `--model vt525`. If `SHOW TERMINAL` still shows a
-characteristic off that the model has, add it: `/EIGHT_BIT`, `/SOFT_CHARACTERS`, `/DEC_CRT4`.
+Use `VT500_Series` with `--model vt520` or `--model vt525`.
+
+`/PRINTER_PORT` is there because `/DEVICE_TYPE` does not set everything the inquiry does. veetee's
+DA1 reports a printer port — parameter 2, as the hardware did — so a Telnet session comes up with
+`Printer port` set and an SSH session configured by device type alone does not. It only matters if
+something on the host drives the port, and a port is not a printer: DSR still answers
+`CSI ? 13 n`, no printer attached. If `SHOW TERMINAL` shows any other characteristic off that the
+model has, add it the same way: `/EIGHT_BIT`, `/SOFT_CHARACTERS`, `/DEC_CRT4`.
 
 To see which of the two is happening on your own system, record a login and look for the request:
 
