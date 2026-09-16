@@ -35,9 +35,14 @@ signed version (*More info* → *Run anyway*) until the download has built a rep
 
 ## Differences from Linux
 
-- **Local sessions go through ConPTY.** Windows' pseudo console re-draws a program's output
-  itself, so console programs such as `cmd` see a Windows console rather than a raw VT420 line.
-  Hosts reached with Telnet, SSH or a serial port talk to veetee directly, exactly as on Linux.
+- **Local sessions and SSH go through ConPTY.** Windows' pseudo console re-draws a program's
+  output itself, so console programs such as `cmd` see a Windows console rather than a raw VT420
+  line. SSH is affected too, because veetee runs the OpenSSH client on a pseudo console: ConPTY
+  reads its output as UTF-8, so **8-bit C1 controls do not survive an SSH session** — a `CSI`
+  sent as one byte (`9/11`) is replaced with U+FFFD, and the application draws nothing. OpenVMS
+  sends 8-bit controls to a terminal it believes is eight-bit, so EVE and TPU are unusable that
+  way; `SET TERMINAL/NOEIGHTBIT` avoids it, as does connecting with Telnet. Telnet and serial
+  lines talk to veetee directly, exactly as on Linux.
 - **Host-programmed keys (DECPAK)** are matched by key position using Windows virtual-key codes,
   which assume a US layout; on layouts such as AZERTY a programmed letter key may land elsewhere.
 - **The keypad Enter key cannot send DEC ENTER**, because GTK gives it the same key symbol as

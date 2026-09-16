@@ -94,6 +94,9 @@ veetee --ssh vms1 --port 2222
 
 OpenSSH only sends a BREAK through its escape sequence: press Return, then type `~B`.
 
+On Windows the client runs on a pseudo console, which reads its output as UTF-8 and so destroys
+8-bit C1 controls; use Telnet, or `SET TERMINAL/NOEIGHTBIT`, for hosts that send them ([[Windows]]).
+
 ## Serial lines
 
 ```sh

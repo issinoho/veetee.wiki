@@ -16,6 +16,7 @@ built-in map.
 | F3 | Set-Up |
 | F4 | Session — moves the keyboard to the other session |
 | F5 or Break | Break |
+| Scroll Lock | Do — the EVE and TPU command line |
 | Ctrl+F5 or Ctrl+Break | Answerback |
 | F6–F12 | F6–F12 |
 | Shift+F1–F10 | F11–F20 (Shift+F5 = **Help**, Shift+F6 = **Do**) |
