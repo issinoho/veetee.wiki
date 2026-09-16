@@ -122,10 +122,37 @@ On Linux, join the `dialout` group and log in again to use a serial port without
 sudo usermod -aG dialout $USER
 ```
 
+## Terminal servers (RFC 2217)
+
+The serial line options work with `--telnet` as well as `--serial`. Given with `--telnet` they ask
+a terminal server — a DECserver, Lantronix or Moxa — to set up the line behind it, using Telnet
+COM Port Control:
+
+```sh
+veetee --telnet decserver:2001 --baud 19200 --parity e --flow h
+```
+
+F5 then sends a real line break down that line rather than a Telnet BREAK, and a saved connection
+keeps the settings. The option is offered only when line settings are given, so an ordinary host
+never sees it.
+
 ## LAT
 
-LAT (Local Area Transport) and Telnet COM port control (RFC 2217) for terminal servers are
-planned; see [[Roadmap]].
+LAT (Local Area Transport) runs straight on Ethernet rather than IP, so it reaches only machines
+on the same segment, needs `CAP_NET_RAW`, and cannot work in the Flatpak or on Windows.
+
+**Discovery works on Linux.** To see what is announcing on a wire:
+
+```sh
+sudo vt-headless lat eth0
+```
+
+which lists each node, its services, their ratings and how often it announces. **Connecting to a
+service is not implemented**: the session part of LAT — circuits, slots and credits — has never
+been captured, and veetee's implementation is clean-room from packet captures rather than from
+`latd`, which is GPL. What has been read is written down in
+[lat-protocol.md](https://github.com/issinoho/veetee/blob/main/docs/lat-protocol.md). See
+[[Roadmap]].
 
 ## Recording a session
 

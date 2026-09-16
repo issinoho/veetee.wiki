@@ -10,7 +10,8 @@ fuzzed and driven by scripts.
 | `vt-keyboard` | The TOML keymap (`keymap.rs`, built-in `default.toml`): GDK key symbols → LK401 keys and local functions; PC key positions → LK411 stations |
 | `vt-fonts` | Original bitmap fonts in a text format, their parser, font sets per terminal family and the stroke-preserving resampler |
 | `vt-render` | OpenGL renderer: page layout on the model's raster, instanced cell quads, glyph and soft-font atlases, smooth-scroll clipping, and the post-processing pass for glow, afterglow and curvature (`postfx.rs`) |
-| `vt-transport` | `Transport` trait; local PTY (ConPTY on Windows), serial (termios or Win32), Telnet, SSH (OpenSSH client) |
+| `vt-transport` | `Transport` trait; local PTY (ConPTY on Windows), serial (termios or Win32), Telnet (with RFC 2217 COM port control), SSH (OpenSSH client), LAT discovery on Linux |
+| `vt-lat` | LAT messages read and built with no I/O, so the protocol is testable without a socket ([lat-protocol.md](https://github.com/issinoho/veetee/blob/main/docs/lat-protocol.md)) |
 | `veetee` | GTK4/libadwaita application: a window holds one or two sessions (`workspace.rs`), each drawn by a terminal view; Set-Up overlay and saved settings (`setup_store.rs`), sound synthesis (`sound.rs`, cpal), keymap editor, appearance preferences |
 | `vt-headless` | Script runner, recording replay and parser tracer used by the conformance suites |
 | `xtask` | `cargo xtask vttest`, `esctest`, `openvms` and `dist` |
