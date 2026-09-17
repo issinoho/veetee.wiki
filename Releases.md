@@ -20,6 +20,7 @@ listed in [CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.
 | File | Contents |
 |------|----------|
 | `veetee_VERSION-1_amd64.deb` | Debian/Ubuntu package: `/usr/bin/veetee`, `/usr/bin/vt-headless`, desktop entry, documentation |
+| `veetee-VERSION-1.x86_64.rpm` | RPM for Fedora, RHEL and openSUSE, the same contents; dependencies by soname, from 0.8.12 |
 | `veetee-VERSION-x86_64-linux.tar.gz` | `bin/veetee`, `bin/vt-headless`, desktop entry, licences, README, CHANGELOG |
 | `veetee-VERSION-x86_64.flatpak` | Flatpak bundle for any distribution (GNOME 50 runtime), from 0.8.1 |
 | `veetee-VERSION-x86_64-windows.zip` | `bin\veetee.exe`, `bin\vt-headless.exe`, the GTK 4 and libadwaita runtime, licences, README |
@@ -31,7 +32,7 @@ sudo apt install ./veetee_0.8.2-1_amd64.deb
 ```
 
 The Linux binaries are built on Ubuntu 24.04 and need GTK 4.14+ and libadwaita 1.5+ at run time.
-The Debian package and tarball include the application icon and AppStream metadata.
+The Debian package, the RPM and the tarball include the application icon and AppStream metadata.
 The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or later; see [[Windows]].
 
 ## Making a release
@@ -41,7 +42,7 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 3. Commit, then tag and push: `git tag -a v0.8.2 -m "veetee 0.8.2" && git push origin v0.8.2`.
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
-     tarball and `.deb` with `cargo xtask dist`;
+     tarball, `.deb` and `.rpm` with `cargo xtask dist`;
    - **windows** builds with MSYS2 and bundles the zip with `packaging/windows/bundle.sh`;
    - **flatpak** builds the Flatpak bundle from `packaging/flatpak` in the GNOME 50 container;
    - **publish**, once all succeed, writes `SHA256SUMS` and publishes the GitHub release with the
@@ -58,5 +59,6 @@ After changing dependencies, regenerate the Flatpak's offline crate list with
 fails if it is out of date.
 
 `cargo xtask dist` builds the Linux files locally under `target/dist/` (the `.deb` needs
-`cargo install cargo-deb`); `packaging/windows/bundle.sh` does the same for Windows in an MSYS2
-shell.
+`cargo install cargo-deb` and the `.rpm` needs `cargo install cargo-generate-rpm`; `--no-deb` and
+`--no-rpm` skip them); `packaging/windows/bundle.sh` does the same for Windows in an MSYS2 shell.
+CI builds all three on every push, so packaging does not break unnoticed between releases.
