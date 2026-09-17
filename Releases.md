@@ -4,7 +4,7 @@ Releases are published on the [GitHub releases page](https://github.com/issinoho
 
 ## Versions
 
-Until 1.0 the minor version follows the newest milestone reached: **0.3.0** is milestone M3
+Up to 1.0 the minor version followed the newest milestone reached: **0.3.0** is milestone M3
 (VT420), **0.4.0** is M4 (VT510/VT520/VT525), **0.6.0** is M6 (keyboard and DEC applications, with
 the first M7 fonts and the first Windows build), **0.7.0** is M7 (Set-Up, sound, smooth scroll and
 the CRT look), **0.7.1** completes M7 (VT500 menu Set-Up, Display Controls and the remaining
@@ -12,8 +12,14 @@ fonts), **0.8.0** is the first release of M8 (saved connections, logs, history s
 paste translation), **0.8.1** completes M8's planned work (screen readers, faster output, Flatpak),
 **0.8.2** fixes local shells and SSH in the Flatpak, **0.8.9** brings LAT, which completes all of
 M5 but the proving of RFC 2217, **0.8.10** says what to do when LAT cannot open a socket, and
-1.0.0 is the finished M8. Patch releases (0.6.1, …) fix bugs between milestones. Changes are
-listed in [CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.md).
+**0.8.11** proves RFC 2217 against `ser2net`, closing M5 and with it every milestone. Patch
+releases (0.6.1, …) fixed bugs between milestones.
+
+**1.0.0** (17 September 2026) is the finished project. From 1.0 the version follows
+[Semantic Versioning](https://semver.org/): a breaking change to the crates' public API or to
+saved settings takes the major, new terminal behaviour takes the minor, fixes take the patch.
+Changes are listed in
+[CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.md).
 
 ## Downloads
 
@@ -28,7 +34,7 @@ listed in [CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
-sudo apt install ./veetee_0.8.2-1_amd64.deb
+sudo apt install ./veetee_1.0.0-1_amd64.deb
 ```
 
 The Linux binaries are built on Ubuntu 24.04 and need GTK 4.14+ and libadwaita 1.5+ at run time.
@@ -39,7 +45,7 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 
 1. Update `version` in the workspace `Cargo.toml` and the workspace dependency versions.
 2. Move the *Unreleased* notes in `CHANGELOG.md` under a heading for the new version.
-3. Commit, then tag and push: `git tag -a v0.8.2 -m "veetee 0.8.2" && git push origin v0.8.2`.
+3. Commit, then tag and push: `git tag -a v1.0.0 -m "veetee 1.0.0" && git push origin v1.0.0`.
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
      tarball, `.deb` and `.rpm` with `cargo xtask dist`;

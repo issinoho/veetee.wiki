@@ -7,29 +7,38 @@
 | M2 VT220/VT320 | Character sets and NRCS, soft fonts, UDKs, 8-bit controls, selective erase, status line, reports | ✅ |
 | M3 VT420 | Left/right margins, rectangular operations, checksums, page memory, macros, state reports; vttest 11.3; esctest2 | ✅ (0.3.0) |
 | M4 VT510/VT520/VT525 | VT525 colour, dual sessions, cursor styles, VT500 modes and reports, keyboard controls, VT500 character sets; vttest 11.4; esctest2 at level 5 | ✅ (0.4.0) |
-| M5 Transports | PTY, serial, Telnet, SSH ✅ (Linux and Windows); RFC 2217 ✅ (0.8.7), proved against ser2net; LAT ✅ (0.8.9, Linux): discovery, sessions, a service browser and an unprivileged helper | ✅ (0.8.9–0.8.10) |
+| M5 Transports | PTY, serial, Telnet, SSH ✅ (Linux and Windows); RFC 2217 ✅ (0.8.7), proved against ser2net (0.8.11); LAT ✅ (0.8.9, Linux): discovery, sessions, a service browser and an unprivileged helper | ✅ (0.8.9–0.8.11) |
 | M6 Keyboard and DEC applications | TOML keymap and LK401 keymap editor ✅; DECFNK modified keys ✅; VT520 key programming (DECPFK, DECPAK, DECCKD and reports) ✅; session recordings and replay ✅; OpenVMS acceptance recordings of FMS, DECforms, EDT, EVE/TPU, MAIL, SMG$, MONITOR and `SET TERMINAL/INQUIRE` ✅ (nine of them, replayed in CI); PCTerm and key position reports, which OpenVMS does not use | ✅ |
 | M7 Fonts and look | Fonts on DEC character cells for every model and width, with Greek, Hebrew and Cyrillic ✅; VT420 Set-Up screens with saved settings ✅; bells, keyclick and DECPS tones ✅; smooth scroll at DEC speed ✅; glow, afterglow, curved screen, CRT saver and visible bell ✅ (0.7.0); VT500 menu Set-Up, Display Controls, hand-drawn 132-column Greek/Cyrillic/Hebrew and 48-line faces ✅ (0.7.1) | ✅ |
-| M8 Polish and 1.0 | Saved connections and the Connections window ✅; session logs with timestamps ✅; history review and search ✅; copy and paste with DEC↔Unicode translation ✅ (0.8.0); screen reader support ✅; throughput tuning ✅; Flatpak bundle ✅ (0.8.1); signed Windows builds with Certum SimplySign ✅ (0.8.1–); deciding on 1.0; Flathub submission | Planned work done |
+| M8 Polish and 1.0 | Saved connections and the Connections window ✅; session logs with timestamps ✅; history review and search ✅; copy and paste with DEC↔Unicode translation ✅ (0.8.0); screen reader support ✅; throughput tuning ✅; Flatpak bundle ✅ (0.8.1); signed Windows builds with Certum SimplySign ✅ (0.8.1–); winget manifests ✅ (submitted, in review); Flathub decided against | ✅ (1.0.0) |
 
 **Every milestone is done.** M5 was the last: LAT landed in 0.8.9 — veetee opens a session on an
 OpenVMS node over DEC's own protocol, and `SET TERMINAL/INQUIRE` identifies it as a VT400_Series
-terminal — and RFC 2217 was proved against `ser2net` in 0.8.10, which answered every line setting
+terminal — and RFC 2217 was proved against `ser2net` in 0.8.11, which answered every line setting
 with what it was asked for.
 
-So nothing engineering stands before 1.0. What is left is deciding.
+**veetee 1.0.0 was released on 17 September 2026**, with the tree green — `cargo fmt`, Clippy, the
+workspace tests, vttest all PASS and esctest matching its expected-failures list exactly — and no
+open issues. From 1.0 the version follows Semantic Versioning: a breaking change to the crates'
+public API or to saved settings takes the major, new terminal behaviour the minor, fixes the patch.
 
-- **When to call it 1.0.** Nothing has to land first.
-- **A Windows installer, or winget, or neither.** A release ships a zip with GTK in it, so there is
-  no Start menu entry and no uninstall; whether that is worth an installer to build and sign every
-  release is a judgement.
-- **Flathub submission**, parked rather than blocked.
+The distribution questions that were open before 1.0 are both settled:
 
-And these are what 1.0 would ship with rather than fix: serial line settings in Set-Up that are
+- **Windows is winget alone.** A release ships a zip with GTK in it, which winget takes as a
+  portable package: it verifies the checksum, unpacks it, and puts `veetee` and `vt-headless` on
+  the path. `winget uninstall` removes it and it registers an Add/Remove Programs entry, so the
+  only thing given up is a Start menu shortcut — not worth a second artifact to build and
+  code-sign every release. There is **no Inno Setup or WiX installer**, and none is planned.
+- **Flathub was decided against.** Flathub's linter wants the domain in the app ID to serve a site,
+  and wants exceptions for the two permissions veetee depends on — host shells and SSH through
+  `flatpak-spawn`, and writing logs where the user asks. Narrowing those to suit one store was not
+  worth it. The Flatpak bundle is unaffected and still ships with every release.
+
+And these are what 1.0 ships with rather than fixes: serial line settings in Set-Up that are
 stored but not applied, two sessions in a window where a VT520 has four, printing left to after
 1.0, and an indicator status line not checked against real hardware. Two more wait on things
-nobody here has — whether any real terminal server answers RFC 2217, and whether any OpenVMS
-application drives protected fields, which may be nothing at all.
+nobody here has — whether a DECserver, Lantronix or Moxa answers RFC 2217 as `ser2net` does, and
+whether any OpenVMS application drives protected fields, which may be nothing at all.
 
 The detailed working roadmap is [docs/ROADMAP.md](https://github.com/issinoho/veetee/blob/main/docs/ROADMAP.md),
 and [docs/rfc2217-testing.md](https://github.com/issinoho/veetee/blob/main/docs/rfc2217-testing.md)

@@ -26,15 +26,16 @@ available only as an explicit option.
 
 ## Status
 
-Release **0.6.0** completed milestone M6 apart from the OpenVMS acceptance recordings, and release
-**0.7.0** milestone M7, which added the Set-Up screens (F3), sound (bells, keyclick and DECPS tones), smooth
-scrolling at DEC speed and a CRT look with glow, afterglow and an optional curved screen.
-**0.7.1** completes M7: the VT500 models have their own menu Set-Up, Display Controls shows control characters, and
-the fonts are hand-drawn for 48-line screens and for Greek, Cyrillic and Hebrew in 132 columns.
-**0.8.0** starts M8 with saved connections, session logs, a searchable history and copy and paste
-that translate DEC characters. Since then veetee works with screen readers, processes output about
-three times faster, and builds as a Flatpak (**0.8.1**).
-Features so far:
+**veetee 1.0.0** was released on 17 September 2026. Every milestone from the plan is closed: M5
+was the last, with LAT in 0.8.9 and RFC 2217 proved against `ser2net` in 0.8.11. vttest passes
+across the VT100–VT520 menus headless, and esctest2 runs at VT level 5 with every difference from
+xterm explained against a DEC manual reference.
+
+What 1.0 does not do is written down in [[Roadmap]]: printing, a third and fourth session, and the
+Set-Up settings that are stored but not yet applied. From 1.0 the version follows Semantic
+Versioning.
+
+Features:
 
 - The VT100/VT102/VT52, VT220/VT320, VT420 and VT510/VT520/VT525 feature sets, including VT525
   colour, the VT500 character sets, page memory and dual sessions.
@@ -48,7 +49,7 @@ Features so far:
 
 The per-function status, with a source for each behaviour, is in the
 [compatibility matrix](https://github.com/issinoho/veetee/blob/main/docs/compat-matrix.md). The
-project website is [veetee.issinoho.com](http://veetee.issinoho.com/).
+project website is [veetee.issinoho.com](https://veetee.issinoho.com/).
 
 veetee is open source under MIT or Apache-2.0; its fonts are original designs under the SIL Open
 Font License.
