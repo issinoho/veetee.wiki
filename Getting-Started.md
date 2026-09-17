@@ -5,7 +5,21 @@
 - **Linux** with a Wayland or X11 desktop, GTK 4.14 or later and libadwaita 1.5 or later
 - or **Windows 10** version 1809 or later, 64-bit (GTK is included in the download)
 - OpenGL 3.3
-- To build from source: a recent stable Rust toolchain
+- To build from source: Rust 1.92 or later (the gtk-rs crates set this, not veetee itself)
+
+## Ubuntu 26.04: the PPA
+
+On Ubuntu 26.04 (resolute) veetee is in a PPA, which is the easiest route and keeps it updated
+along with everything else:
+
+```sh
+sudo add-apt-repository ppa:issinoho/veetee
+sudo apt install veetee
+```
+
+Only 26.04 is offered. Earlier Ubuntu releases cannot build veetee at all: the gtk-rs crates
+require Rust 1.92, and 24.04's archive tops out at `rustc-1.91`. On those, use the `.deb` from a
+release, or the Flatpak.
 
 ## Install a release
 

@@ -21,6 +21,17 @@ saved settings takes the major, new terminal behaviour takes the minor, fixes ta
 Changes are listed in
 [CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.md).
 
+## Where veetee is published
+
+| Channel | Covers |
+|---|---|
+| [GitHub releases](https://github.com/issinoho/veetee/releases) | `.deb`, `.rpm`, tarball, Flatpak bundle and the Windows zip |
+| [`ppa:issinoho/veetee`](https://launchpad.net/~issinoho/+archive/ubuntu/veetee) | Ubuntu 26.04 (resolute) only; see [[Getting Started]] |
+| winget | *submitted, in review* — [winget-pkgs#436670](https://github.com/microsoft/winget-pkgs/pull/436670) offers `issinoho.veetee` as a portable package |
+
+The PPA covers 26.04 alone because the gtk-rs crates need Rust 1.92 and 24.04's archive stops at
+1.91. The packaging and the reasoning are in `packaging/ubuntu` in the repository.
+
 ## Downloads
 
 | File | Contents |
