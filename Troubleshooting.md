@@ -53,8 +53,18 @@ OpenGL (some virtual machines), switch them off under *Screen* in the window men
 - **"the Flatpak sandbox does not allow"**: it does not, and nothing will change that. Use the
   package or the tarball for LAT.
 - **Nothing appears in the browser**: a node announces itself about once a minute, so give it one.
-  If nothing ever arrives, check the interface is the one on the node's segment: LAT does not
-  route, so a node on another subnet cannot be reached at all.
+  If nothing ever arrives, the cause is usually one of three, and all three look identical —
+  silence:
+  - the interface is not the one on the node's segment. LAT does not route, so a node on another
+    subnet cannot be reached at all;
+  - **veetee is in a virtual machine whose host filters the multicast.** Announcements go to
+    `09-00-2B-00-00-0F`, and a QEMU/KVM guest behind macvtap is not given them by default: the
+    guest asks for the group and the request is not passed on. On the host,
+    `ip link set macvtap0 allmulticast on` fixes it now, and `trustGuestRxFilters='yes'` on the
+    `<interface>` in the domain XML keeps it fixed;
+  - **the node is not allowing connections.** OpenVMS answers nothing if LATCP says so:
+    `MCR LATCP SHOW NODE` reports it and `MCR LATCP SET NODE/CONNECTIONS=BOTH` allows it, with
+    `LAT$SYSTARTUP.COM` the place to keep it across a reboot.
 - Never grant the capability to `veetee` itself. A GTK program raised by file capabilities does
   not start: the kernel sets `AT_SECURE` and GLib refuses to go on.
 
