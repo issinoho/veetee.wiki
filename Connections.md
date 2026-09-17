@@ -138,19 +138,42 @@ never sees it.
 
 ## LAT
 
-LAT (Local Area Transport) runs straight on Ethernet rather than IP, so it reaches only machines
-on the same segment, needs `CAP_NET_RAW`, and cannot work in the Flatpak or on Windows.
-
-**Discovery works on Linux.** To see what is announcing on a wire:
+LAT (Local Area Transport) is DEC's own terminal protocol. It runs straight on Ethernet rather
+than IP, so it reaches only machines on the same segment, and there is no host name and no port:
+a node announces itself, and you ask it for a service.
 
 ```sh
-sudo vt-headless lat eth0
+veetee --lat MYI64                    # the node, as it announces itself
+veetee --lat MYI64 --interface eth0   # where more than one Ethernet interface is up
+veetee --lat MYI64 --service TERMINALS    # a service other than the node's own name
 ```
 
-which lists each node, its services, their ratings and how often it announces. **Connecting to a
-service is not implemented**: the session part of LAT — circuits, slots and credits — has never
-been captured, and veetee's implementation is clean-room from packet captures rather than from
-`latd`, which is GPL. What has been read is written down in
+The interface is worked out where only one Ethernet interface is up. A wireless one is offered but
+never chosen: a segment with DEC equipment on it is a wired one. In the connection dialog, choose
+**LAT**, and the button beside *Node* lists what is announcing itself — pick a node rather than
+typing it. Announcements come about once a minute, so the list fills in as they arrive.
+
+OpenVMS treats it as one of its own. `SET TERMINAL/INQUIRE` at login identifies veetee as
+`Device_Type: VT400_Series` and sets the line up for a VT420, on an `LTA` device it creates for
+the session.
+
+**Linux only**, and it needs a capability. Raw Ethernet takes `CAP_NET_RAW`, which nothing that
+draws a terminal should hold — and GTK refuses to start with it at all — so a small helper opens
+the socket and hands it back. The capability is not granted when veetee is installed:
+
+```sh
+sudo setcap cap_net_raw+ep /usr/libexec/veetee-lat-helper
+```
+
+veetee says as much, naming the path it looked in, when it has not been done. Be aware what it
+allows: anyone who can run the helper can open a socket for LAT frames on one interface and send
+them. That is much narrower than `CAP_NET_RAW` itself, but it is not nothing. There is no raw
+Ethernet in the Flatpak, and none on Windows without a driver.
+
+`vt-headless lat INTERFACE` prints every LAT message on a wire, slot by slot, which is how the
+protocol was read; `--connect NODE` opens a session without a window. veetee's implementation is
+clean-room from packet captures of OpenVMS LATACP rather than from `latd`, which is GPL, and what
+has been read is written down in
 [lat-protocol.md](https://github.com/issinoho/veetee/blob/main/docs/lat-protocol.md). See
 [[Roadmap]].
 
