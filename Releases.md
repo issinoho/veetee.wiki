@@ -11,7 +11,8 @@ the CRT look), **0.7.1** completes M7 (VT500 menu Set-Up, Display Controls and t
 fonts), **0.8.0** is the first release of M8 (saved connections, logs, history search, copy and
 paste translation), **0.8.1** completes M8's planned work (screen readers, faster output, Flatpak),
 **0.8.2** fixes local shells and SSH in the Flatpak, **0.8.9** brings LAT, which completes all of
-M5 but the proving of RFC 2217, and 1.0.0 is the finished M8. Patch releases (0.6.1, …) fix bugs between milestones. Changes are
+M5 but the proving of RFC 2217, **0.8.10** says what to do when LAT cannot open a socket, and
+1.0.0 is the finished M8. Patch releases (0.6.1, …) fix bugs between milestones. Changes are
 listed in [CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.md).
 
 ## Downloads

@@ -165,10 +165,18 @@ the socket and hands it back. The capability is not granted when veetee is insta
 sudo setcap cap_net_raw+ep /usr/libexec/veetee-lat-helper
 ```
 
-veetee says as much, naming the path it looked in, when it has not been done. Be aware what it
-allows: anyone who can run the helper can open a socket for LAT frames on one interface and send
-them. That is much narrower than `CAP_NET_RAW` itself, but it is not nothing. There is no raw
-Ethernet in the Flatpak, and none on Windows without a driver.
+**Again after every upgrade.** The capability is an attribute of the file, so it survives reboots
+and logins but not a new package: installing a new veetee replaces the helper, and the new one has
+none until it is granted. veetee says as much when it finds it cannot open a socket, naming the
+path it looked in, and the row carries a button that puts the command on the clipboard.
+
+Be aware what the grant allows: anyone who can run the helper can open a socket for LAT frames on
+one interface and send them. That is much narrower than `CAP_NET_RAW` itself, the socket carrying
+one protocol, but it is not nothing.
+
+**LAT cannot work in the Flatpak at all.** Its sandbox refuses a raw Ethernet socket outright, and
+no capability changes that, so use the package or the tarball. There is no raw Ethernet on Windows
+either, without a driver.
 
 `vt-headless lat INTERFACE` prints every LAT message on a wire, slot by slot, which is how the
 protocol was read; `--connect NODE` opens a session without a window. veetee's implementation is

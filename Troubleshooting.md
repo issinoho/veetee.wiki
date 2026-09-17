@@ -41,6 +41,23 @@ OpenGL (some virtual machines), switch them off under *Screen* in the window men
 - Windows: use the name Device Manager shows under *Ports (COM & LPT)*, e.g. `--serial COM3`.
 - Garbled text usually means a speed or parity mismatch; see [[Connections]].
 
+## LAT: cannot listen for services, or cannot connect
+
+- **"LAT needs CAP_NET_RAW"**: the helper that opens the socket has not been granted it. Run
+  `sudo setcap cap_net_raw+ep /usr/libexec/veetee-lat-helper` — the *LAT Services* window offers
+  the command with the right path, and a button to copy it. **Do this again after every upgrade**:
+  the capability belongs to the file, and a new package is a new file.
+- **"there is none at ..."**: the helper is missing. In a build tree `cargo run -p veetee` does not
+  build it; `cargo build -p vt-lat-helper` does, and it wants the capability again after each
+  rebuild.
+- **"the Flatpak sandbox does not allow"**: it does not, and nothing will change that. Use the
+  package or the tarball for LAT.
+- **Nothing appears in the browser**: a node announces itself about once a minute, so give it one.
+  If nothing ever arrives, check the interface is the one on the node's segment: LAT does not
+  route, so a node on another subnet cannot be reached at all.
+- Never grant the capability to `veetee` itself. A GTK program raised by file capabilities does
+  not start: the kernel sets `AT_SECURE` and GLib refuses to go on.
+
 ## Flatpak
 
 - **"flatpak-spawn: command not found" or a shell that exits at once**: the Flatpak runs shells,
