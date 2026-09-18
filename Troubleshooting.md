@@ -68,6 +68,33 @@ OpenGL (some virtual machines), switch them off under *Screen* in the window men
 - Never grant the capability to `veetee` itself. A GTK program raised by file capabilities does
   not start: the kernel sets `AT_SECURE` and GLib refuses to go on.
 
+## LAT: a session goes quiet after a while
+
+**Fixed in 1.1.0.** Before it, a LAT session on a wire that dropped the occasional frame would
+stop producing output after an extended period, with no error, nothing on the screen and the
+circuit still up. Credit is how a LAT node is told it may keep sending, and veetee worked out what
+the host had spent by counting what arrived — so a frame that never arrived spent the host's
+credit without veetee ever knowing. Every loss left the count one too high, and after eight or so
+the host had no credit left and stopped sending. It showed up soonest over wireless, where loss is
+a matter of when rather than whether.
+
+If you see anything like it on 1.1.0 or later, ask veetee to write down what is on the wire:
+
+```sh
+VEETEE_LAT_TRACE=$HOME/lat.log veetee --lat MYI64
+```
+
+Every frame in and out goes into the file, with a line of running totals each minute. The numbers
+to read first are `missed` (messages the host sent that never arrived), `dup` (messages it sent
+twice, which is it repeating itself for want of an acknowledgement), `rewind` (messages arriving
+out of order), `credit=ours/theirs` — `theirs` sitting at nought is a session about to go quiet —
+and `unacked`, which above one or two means the host has stopped listening.
+
+It is an environment variable rather than an option so that it covers sessions opened from the
+connection dialog as well as the command line. Set `VEETEE_LAT_TRACE_DATA` too and each slot's
+contents are written out as well: useful, and **the file then holds the password typed into the
+session**, in clear, exactly as the wire carries it.
+
 ## Flatpak
 
 - **"flatpak-spawn: command not found" or a shell that exits at once**: the Flatpak runs shells,

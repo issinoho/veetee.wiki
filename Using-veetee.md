@@ -9,6 +9,7 @@ fonts, dot stretching and scan lines. The window menu has:
 - **Screen** — Glow, Afterglow, Curved Screen and Visible Bell (see below)
 - **Set-Up** — the terminal's Set-Up screens, as F3 (see [[Set-Up]])
 - **Open Second Session** — a second connection to the same destination (see below)
+- **Close Session** — closes the session the keyboard is in, leaving the other the whole window
 - **Mark Checkpoint** — a named point in the session recording (see [[Connections]])
 - **Keyboard Map…** — the keymap editor (see [[Keyboard]])
 - **Full Screen**
@@ -87,6 +88,13 @@ status line and Set-Up.
   name. The window title follows the active session.
 - **F4** (the Session key) moves the keyboard to the other session; clicking a session does the
   same. A host can make its session active with DECES.
+- **Close Session** in the window menu closes the one with the keyboard, and the other takes the
+  whole window. With a single session open it says so and does nothing: that session is the
+  window, and the window has its own close button.
+- A session that ends by itself does the same — log out of one of two and the other gets the
+  window back, with the reason shown as a notification. The single-session behaviour is different
+  on purpose: there the screen is kept, marked *Disconnected*, so that what was on it can still be
+  read and copied.
 
 ## Status line
 

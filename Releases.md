@@ -21,6 +21,13 @@ saved settings takes the major, new terminal behaviour takes the minor, fixes ta
 Changes are listed in
 [CHANGELOG.md](https://github.com/issinoho/veetee/blob/main/CHANGELOG.md).
 
+**1.1.0** (18 September 2026) is the first release after it: a LAT session survives a wire that
+loses frames, and a window with two sessions can get back to one. The first was a real fault found
+because it was looked for -- LAT sessions were suspected of failing over long periods and they
+were, silently, whenever a frame was dropped; see [[Troubleshooting]] for what it looked like and
+how to watch for it. The minor rather than the patch, because **Close Session** and the unsplitting
+are new behaviour.
+
 ## Where veetee is published
 
 | Channel | Covers |
@@ -45,7 +52,7 @@ The PPA covers 26.04 alone because the gtk-rs crates need Rust 1.92 and 24.04's 
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
-sudo apt install ./veetee_1.0.0-1_amd64.deb
+sudo apt install ./veetee_1.1.0-1_amd64.deb
 ```
 
 The Linux binaries are built on Ubuntu 24.04 and need GTK 4.14+ and libadwaita 1.5+ at run time.
@@ -56,7 +63,7 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 
 1. Update `version` in the workspace `Cargo.toml` and the workspace dependency versions.
 2. Move the *Unreleased* notes in `CHANGELOG.md` under a heading for the new version.
-3. Commit, then tag and push: `git tag -a v1.0.0 -m "veetee 1.0.0" && git push origin v1.0.0`.
+3. Commit, then tag and push: `git tag -a v1.1.0 -m "veetee 1.1.0" && git push origin v1.1.0`.
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
      tarball, `.deb` and `.rpm` with `cargo xtask dist`;
@@ -69,6 +76,11 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
    `pwsh -File packaging\windows\sign-release.ps1 -Version VERSION`. It signs `veetee.exe` and
    `vt-headless.exe`, rebuilds the zip with identical contents and replaces it and `SHA256SUMS` on
    the release; see `packaging/windows/SIGNING.md`.
+
+6. **After** signing, and not before, point the winget manifests at the release:
+   `cargo xtask winget VERSION`. Signing replaces both the zip and `SHA256SUMS`, so manifests
+   generated first pin a file that is no longer there -- which is exactly what happened to 1.0.0,
+   and would have failed the validation bot's hash check had it been submitted.
 
 After changing dependencies, regenerate the Flatpak's offline crate list with
 `flatpak-cargo-generator.py Cargo.lock -o packaging/flatpak/cargo-sources.json` (from
