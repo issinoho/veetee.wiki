@@ -70,15 +70,26 @@ OpenGL (some virtual machines), switch them off under *Screen* in the window men
 
 ## LAT: a session goes quiet after a while
 
-**Fixed in 1.1.0.** Before it, a LAT session on a wire that dropped the occasional frame would
-stop producing output after an extended period, with no error, nothing on the screen and the
-circuit still up. Credit is how a LAT node is told it may keep sending, and veetee worked out what
-the host had spent by counting what arrived — so a frame that never arrived spent the host's
-credit without veetee ever knowing. Every loss left the count one too high, and after eight or so
-the host had no credit left and stopped sending. It showed up soonest over wireless, where loss is
-a matter of when rather than whether.
+**Fixed in 1.1.1. Do not use 1.1.0 for LAT**, which is the release that made this worse rather
+than better.
 
-If you see anything like it on 1.1.0 or later, ask veetee to write down what is on the wire:
+Two faults, a version apart. Credit is how a LAT node is told it may keep sending. Up to 1.0.0,
+veetee worked out what the host had spent by counting what arrived, so a frame that never arrived
+spent the host's credit without veetee knowing; every loss left the count one too high, and after
+eight or so the host had none left and stopped sending. 1.1.0 fixed that by reading the gaps in
+the host's numbering — and got it wrong, because a host's own acknowledgements carry a sequence
+number too. Counting only the messages with slots in them read every acknowledgement as a loss,
+and each phantom loss bought the host credit it had never spent, sent as an empty slot. On a real
+session that came to 165 phantom losses and 1361 credits granted against 107 received, which took
+veetee past *its* allowance; the host stopped acknowledging, gave up after eight retransmissions
+at an 80 ms circuit timer, and released the `LTA` device.
+
+That is why it looked frozen rather than disconnected: veetee sent LAT's keepalives from the first
+and did none of its deciding, so it went on acknowledging into a circuit that was no longer there
+— screen stopped, keys still clicking, `SHOW DEVICE LTA` on the host showing nothing but the
+template device. Since 1.1.1 a minute of silence ends the session and says so.
+
+If you see anything like it on 1.1.1 or later, ask veetee to write down what is on the wire:
 
 ```sh
 VEETEE_LAT_TRACE=$HOME/lat.log veetee --lat MYI64
