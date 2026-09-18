@@ -70,26 +70,41 @@ OpenGL (some virtual machines), switch them off under *Screen* in the window men
 
 ## LAT: a session goes quiet after a while
 
-**Fixed in 1.1.1. Do not use 1.1.0 for LAT**, which is the release that made this worse rather
-than better.
+**Fixed in 1.1.2. Do not use 1.1.0 or 1.1.1 for LAT.** Both are worse than 1.0.0 was, and 1.1.1
+is worse than 1.1.0: it kills a session within minutes of any login.
 
-Two faults, a version apart. Credit is how a LAT node is told it may keep sending. Up to 1.0.0,
-veetee worked out what the host had spent by counting what arrived, so a frame that never arrived
-spent the host's credit without veetee knowing; every loss left the count one too high, and after
-eight or so the host had none left and stopped sending. 1.1.0 fixed that by reading the gaps in
-the host's numbering — and got it wrong, because a host's own acknowledgements carry a sequence
-number too. Counting only the messages with slots in them read every acknowledgement as a loss,
-and each phantom loss bought the host credit it had never spent, sent as an empty slot. On a real
-session that came to 165 phantom losses and 1361 credits granted against 107 received, which took
-veetee past *its* allowance; the host stopped acknowledging, gave up after eight retransmissions
-at an 80 ms circuit timer, and released the `LTA` device.
+The one that mattered most was the last to be found. veetee took a new sequence number for every
+message it sent, bare acknowledgements included — and a node acknowledges only the messages that
+carry slots, since neither end acknowledges an acknowledgement. So a number spent on a keepalive
+is a number that will never be acknowledged, and the distance between what veetee had sent and
+what the host had acknowledged grew by one every ten seconds, for ever, whatever else was
+happening. `MCR LATCP SHOW NODE` reports a **queue limit of 24**, and past that the host stopped
+accepting anything at all: typing went unechoed, `SET TERM/INQUIRE` timed out into *unknown
+terminal type*, and the screen froze on a circuit that was otherwise perfectly healthy. That is
+the freeze most people would have hit, on every version up to and including 1.1.1.
 
-That is why it looked frozen rather than disconnected: veetee sent LAT's keepalives from the first
-and did none of its deciding, so it went on acknowledging into a circuit that was no longer there
-— screen stopped, keys still clicking, `SHOW DEVICE LTA` on the host showing nothing but the
-template device. Since 1.1.1 a minute of silence ends the session and says so.
+Underneath it were three more, each real and each fixed:
 
-If you see anything like it on 1.1.1 or later, ask veetee to write down what is on the wire:
+- **Credit lost to dropped frames** (up to 1.0.0). Credit is how a LAT node is told it may keep
+  sending, and veetee reckoned what the host had spent by counting what arrived — so a frame that
+  never arrived spent the host's credit without veetee knowing. Every loss left the count one too
+  high, and after eight or so the host had none left and went quiet. Worst over wireless.
+- **Credit granted for traffic that never existed** (1.1.0). The fix for the above read gaps in
+  the host's numbering, but a host's own acknowledgements carry a sequence number too, so counting
+  only the messages with slots read every acknowledgement as a loss. One real session: 165 phantom
+  losses and 1361 credits granted against 107 received, sent as an empty slot apiece.
+- **A deadlock over what gets acknowledged** (1.1.1). A host whose last message carried no slots
+  waits to hear that number back before sending anything else. veetee did not send it, so MYI64
+  repeated `seq=86` every ten seconds for eleven minutes while veetee answered `ack=85` — full
+  credit both ways, nothing lost, and the terminal frozen.
+
+And the reason any of them looked *frozen* rather than *disconnected*: veetee sent LAT's
+keepalives from the first and did none of its deciding, so when a host gave up and released the
+`LTA` device, veetee went on acknowledging into a circuit that was no longer there — screen
+stopped, keys still clicking, `SHOW DEVICE LTA` showing nothing but the template device. Since
+1.1.1 a minute of silence ends the session and says so.
+
+If you see anything like it on 1.1.2 or later, ask veetee to write down what is on the wire:
 
 ```sh
 VEETEE_LAT_TRACE=$HOME/lat.log veetee --lat MYI64
@@ -99,7 +114,11 @@ Every frame in and out goes into the file, with a line of running totals each mi
 to read first are `missed` (messages the host sent that never arrived), `dup` (messages it sent
 twice, which is it repeating itself for want of an acknowledgement), `rewind` (messages arriving
 out of order), `credit=ours/theirs` — `theirs` sitting at nought is a session about to go quiet —
-and `unacked`, which above one or two means the host has stopped listening.
+`unacked`, which should sit at nought or one — it climbing steadily by one
+every keepalive is the fault that 1.1.2 fixed — and `kernel=in/dropped`, the kernel's own count
+of frames taken in for the socket and frames thrown away before veetee could read them. That last
+one tells a loss veetee inflicted on itself from a loss on the wire, which a gap in the host's
+numbering cannot: `missed` climbing while `dropped` stays flat is the wire.
 
 It is an environment variable rather than an option so that it covers sessions opened from the
 connection dialog as well as the command line. Set `VEETEE_LAT_TRACE_DATA` too and each slot's
