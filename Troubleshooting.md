@@ -68,6 +68,30 @@ OpenGL (some virtual machines), switch them off under *Screen* in the window men
 - Never grant the capability to `veetee` itself. A GTK program raised by file capabilities does
   not start: the kernel sets `AT_SECURE` and GLib refuses to go on.
 
+## LAT: a session ends when you paste
+
+**Fixed in 1.3.0.** Pasting more than 255 characters into a LAT session stopped it dead: nothing
+more echoed, and a minute later veetee said the host had stopped answering. veetee filled a LAT
+slot to 255 bytes, and OpenVMS drops the circuit when it gets one; it never sends more than 254
+itself, and neither does veetee now.
+
+Pasting a long line at the DCL prompt can still end in `-SYSTEM-W-DATAOVERUN, data overrun`. That
+is OpenVMS's type-ahead buffer overflowing because the paste arrived faster than DCL reads, and
+happens over any connection; paste less at a time.
+
+## File transfer: text arrives with extra line breaks, or a cancelled file is left behind
+
+- **Text keeps its carriage returns** at the host when the host's Kermit does not take attribute
+  packets, so does not know the file is text: set text mode there first (`SET FILE TYPE TEXT` in
+  C-Kermit). C-Kermit takes them, and needs nothing set.
+- **A cancelled transfer leaves a partial file on OpenVMS**: C-Kermit keeps an incomplete binary
+  file by default. `SET FILE INCOMPLETE DISCARD` at its prompt stops that.
+- **A line like `9 S~/ @-#&3~^>J)0___N"D7@H` appears on the screen** when the host was told to
+  `SEND` before *Receive File…* was chosen. It is the host's Kermit announcing itself; it is
+  harmless, and the transfer goes ahead.
+- **Transfers are slow**, about 25 KB/s on a LAN: veetee sends short packets one at a time. See
+  [[File Transfer]].
+
 ## LAT: a session goes quiet after a while
 
 **Fixed in 1.1.2. Do not use 1.1.0 or 1.1.1 for LAT.** Both are worse than 1.0.0 was, and 1.1.1

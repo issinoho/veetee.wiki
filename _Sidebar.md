@@ -4,6 +4,7 @@
 - [[Getting Started]]
 - [[Windows]]
 - [[Connections]]
+- [[File Transfer]]
 - [[Using veetee]]
 - [[Set-Up]]
 - [[Keyboard]]

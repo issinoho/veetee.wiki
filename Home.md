@@ -13,6 +13,7 @@ available only as an explicit option.
 - [[Getting Started]] — requirements, installing, building, running
 - [[Windows]] — the Windows build: what works and how it differs
 - [[Connections]] — local shell, Telnet, SSH, serial lines, recording sessions
+- [[File Transfer]] — sending and receiving files with Kermit
 - [[Using veetee]] — the window, fonts, CRT effects, sound, scrolling, copy and paste
 - [[Set-Up]] — the terminal's own configuration screens (F3)
 - [[Keyboard]] — how a PC keyboard maps to the DEC LK401, the keymap editor, key programming
@@ -26,7 +27,7 @@ available only as an explicit option.
 
 ## Status
 
-**veetee 1.2.0** was released on 24 September 2026: a saved connection can be made the default, opened when veetee starts without one. If you use LAT, 1.1.2 or later is the one to have — 1.1.0 and 1.1.1 are both worse than 1.0.0 for it. **1.0.0** was released on 17 September 2026. Every milestone from the plan is closed: M5
+**veetee 1.3.0** was released on 24 September 2026: Kermit file transfer, in the window and from the command line ([[File Transfer]]), and a fix for LAT sessions that ended on a long paste. If you use LAT, take 1.3.0 — 1.1.0 and 1.1.1 in particular are worse than 1.0.0 for it. **1.0.0** was released on 17 September 2026. Every milestone from the plan is closed: M5
 was the last, with LAT in 0.8.9 and RFC 2217 proved against `ser2net` in 0.8.11. vttest passes
 across the VT100–VT520 menus headless, and esctest2 runs at VT level 5 with every difference from
 xterm explained against a DEC manual reference.

@@ -27,11 +27,11 @@ Each [release](https://github.com/issinoho/veetee/releases) has:
 
 - `veetee_VERSION-1_amd64.deb` — for Debian and Ubuntu:
   ```sh
-  sudo apt install ./veetee_1.2.0-1_amd64.deb
+  sudo apt install ./veetee_1.3.0-1_amd64.deb
   ```
 - `veetee-VERSION-1.x86_64.rpm` — for Fedora, RHEL and openSUSE (from 0.8.12):
   ```sh
-  sudo dnf install ./veetee-1.2.0-1.x86_64.rpm      # zypper on openSUSE
+  sudo dnf install ./veetee-1.3.0-1.x86_64.rpm      # zypper on openSUSE
   ```
   It asks for its libraries by soname rather than by package name, so the one package suits them
   all, whatever each calls the thing holding `libgtk-4.so.1`.
@@ -39,7 +39,7 @@ Each [release](https://github.com/issinoho/veetee/releases) has:
   libadwaita must already be installed (`sudo apt install libgtk-4-1 libadwaita-1-0`).
 - `veetee-VERSION-x86_64.flatpak` — for any Linux distribution with Flatpak (from 0.8.1):
   ```sh
-  flatpak install --user ./veetee-1.2.0-x86_64.flatpak
+  flatpak install --user ./veetee-1.3.0-x86_64.flatpak
   flatpak run com.issinoho.Veetee
   ```
   It needs the GNOME runtime from [Flathub](https://flathub.org/setup), which `flatpak install`

@@ -26,8 +26,8 @@ Since then: **1.1.0 to 1.1.2** (18 September) were all LAT — a session that su
 loses frames, and three faults found from traces of a real session, 1.1.2 being the one to have —
 plus **Close Session** for a window with two sessions. **1.2.0** (24 September) added a **default
 connection**: a star beside a saved connection makes it what veetee opens when started without
-one. Kermit file transfer has been started, as the protocol layer only, and is not in any release
-yet.
+one. **1.3.0** (24 September) added **Kermit file transfer**, in the window and from the command
+line ([[File Transfer]]), and fixed LAT sessions that ended on a paste over 255 characters.
 
 The distribution questions that were open before 1.0 are both settled:
 
@@ -59,5 +59,9 @@ Linux (GTK 4 on Wayland or X11) is the primary platform. Windows 10 and 11 are s
 ## After 1.0
 
 VT340 Sixel and ReGIS graphics, Tektronix 4010/4014, printer controller output to CUPS or PDF,
-X/Y/ZMODEM file transfer, scripting and macros. Kermit is under way — the OpenVMS system's own
-KERMIT-32 is the reason — and is finished when a transfer has run against a real Kermit.
+X/Y/ZMODEM file transfer, scripting and macros.
+
+Kermit is released and being accepted against OpenVMS: everything passes against C-Kermit 9.0.300
+over Telnet and LAT, and SSH, serial, older C-Kermits and KERMIT-32 are still to try. Still open
+for it: long packets, which would lift a transfer from about 25 KB/s on a LAN to something like
+the line's speed.

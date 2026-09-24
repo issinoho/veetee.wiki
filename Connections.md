@@ -206,6 +206,11 @@ has been read is written down in
 [lat-protocol.md](https://github.com/issinoho/veetee/blob/main/docs/lat-protocol.md). See
 [[Roadmap]].
 
+## File transfer
+
+*Send File…* and *Receive File…* in the window menu transfer files with Kermit over any of these
+connections; see [[File Transfer]].
+
 ## Recording a session
 
 `--record FILE.vtrec` records a session: everything the host sent, the terminal's replies, and
