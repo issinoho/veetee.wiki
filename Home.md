@@ -26,7 +26,7 @@ available only as an explicit option.
 
 ## Status
 
-**veetee 1.1.2** was released on 18 September 2026. Take it in preference to 1.1.0 and 1.1.1, both of which are worse than 1.0.0 for LAT; **1.0.0** was released on 17 September 2026. Every milestone from the plan is closed: M5
+**veetee 1.2.0** was released on 24 September 2026: a saved connection can be made the default, opened when veetee starts without one. If you use LAT, 1.1.2 or later is the one to have — 1.1.0 and 1.1.1 are both worse than 1.0.0 for it. **1.0.0** was released on 17 September 2026. Every milestone from the plan is closed: M5
 was the last, with LAT in 0.8.9 and RFC 2217 proved against `ser2net` in 0.8.11. vttest passes
 across the VT100–VT520 menus headless, and esctest2 runs at VT level 5 with every difference from
 xterm explained against a DEC manual reference.

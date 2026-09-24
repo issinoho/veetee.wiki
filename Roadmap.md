@@ -22,6 +22,13 @@ workspace tests, vttest all PASS and esctest matching its expected-failures list
 open issues. From 1.0 the version follows Semantic Versioning: a breaking change to the crates'
 public API or to saved settings takes the major, new terminal behaviour the minor, fixes the patch.
 
+Since then: **1.1.0 to 1.1.2** (18 September) were all LAT — a session that survives a wire that
+loses frames, and three faults found from traces of a real session, 1.1.2 being the one to have —
+plus **Close Session** for a window with two sessions. **1.2.0** (24 September) added a **default
+connection**: a star beside a saved connection makes it what veetee opens when started without
+one. Kermit file transfer has been started, as the protocol layer only, and is not in any release
+yet.
+
 The distribution questions that were open before 1.0 are both settled:
 
 - **Windows is winget alone.** A release ships a zip with GTK in it, which winget takes as a
@@ -52,4 +59,5 @@ Linux (GTK 4 on Wayland or X11) is the primary platform. Windows 10 and 11 are s
 ## After 1.0
 
 VT340 Sixel and ReGIS graphics, Tektronix 4010/4014, printer controller output to CUPS or PDF,
-Kermit and X/Y/ZMODEM file transfer, scripting and macros.
+X/Y/ZMODEM file transfer, scripting and macros. Kermit is under way — the OpenVMS system's own
+KERMIT-32 is the reason — and is finished when a transfer has run against a real Kermit.

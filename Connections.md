@@ -29,7 +29,7 @@ Windows), which can be edited by hand:
 ```toml
 [[profile]]
 name = "vms1"
-connection = "telnet"         # shell, command, telnet, ssh or serial
+connection = "telnet"         # shell, command, telnet, ssh, serial or lat
 host = "vms1"
 model = "vt420"
 phosphor = "green"
@@ -48,6 +48,27 @@ flow = "x"                    # x (XON/XOFF), h (RTS/CTS), n
 `veetee --profile vms1` opens one from the command line; options given with it override it (for
 example `--profile vms1 --model vt520`). `veetee --list-profiles` lists them. A window opened
 from a saved connection is titled with its name.
+
+### The default connection
+
+The star beside a connection in **Connections…** makes it the **default**: what veetee opens when
+it is started without a connection, such as from the application launcher, instead of your login
+shell. Click the star again to go back to the shell. The connection editor has the same choice as
+a *Default connection* switch, so **Save as Connection…** can set it in one step. Only one
+connection is the default at a time.
+
+It is saved as `default-profile` at the top of `profiles.toml`, before the first `[[profile]]`:
+
+```toml
+default-profile = "vms1"
+```
+
+Options such as `--model` or `--phosphor` still apply to it, as they do to `--profile`. Anything
+that names a connection — `--profile`, `--telnet`, `--ssh`, `--serial`, `--lat` or `--command` —
+overrides it, and `veetee --shell` opens your login shell whatever the default is.
+`--list-profiles` marks the default. A `default-profile` that names no saved connection is
+reported rather than ignored: veetee says so on stderr and opens the login shell, so a mistake in
+the file never keeps the terminal from opening.
 
 ## Logging a session
 

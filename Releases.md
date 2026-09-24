@@ -44,6 +44,12 @@ circuit dropped — and nothing then noticed the circuit had gone, so the termin
 keys still clicking rather than saying it had been disconnected. All three were found from a trace
 of a real session, the tracing added in 1.1.0 being the part of it that worked.
 
+**1.2.0** (24 September 2026) is the current release: a saved connection can be made the
+**default**, which veetee opens when it is started without being told where to connect — from the
+application launcher, say — instead of your login shell. It is the star beside a connection in
+**Connections…**, or a switch in the connection editor; see [[Connections]]. It is a minor release
+because it is new behaviour, and it carries the LAT fixes of 1.1.2.
+
 ## Where veetee is published
 
 | Channel | Covers |
@@ -68,7 +74,7 @@ The PPA covers 26.04 alone because the gtk-rs crates need Rust 1.92 and 24.04's 
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
-sudo apt install ./veetee_1.1.2-1_amd64.deb
+sudo apt install ./veetee_1.2.0-1_amd64.deb
 ```
 
 The Linux binaries are built on Ubuntu 24.04 and need GTK 4.14+ and libadwaita 1.5+ at run time.
@@ -79,7 +85,7 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 
 1. Update `version` in the workspace `Cargo.toml` and the workspace dependency versions.
 2. Move the *Unreleased* notes in `CHANGELOG.md` under a heading for the new version.
-3. Commit, then tag and push: `git tag -a v1.1.2 -m "veetee 1.1.2" && git push origin v1.1.2`.
+3. Commit, then tag and push: `git tag -a v1.2.0 -m "veetee 1.2.0" && git push origin v1.2.0`.
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
      tarball, `.deb` and `.rpm` with `cargo xtask dist`;
