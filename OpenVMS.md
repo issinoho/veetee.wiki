@@ -73,7 +73,7 @@ $!  SSH: OpenVMS asks the terminal nothing, so say what it is.
 $   SET TERMINAL/DEVICE_TYPE=VT400_Series/EIGHTBIT -
         /SOFT_CHARACTERS/PRINTER_PORT
 $ ELSE
-$!  Telnet, LAT, serial: the terminal answers for itself.
+$!  Telnet, LAT, DECnet, serial: the terminal answers for itself.
 $   SET TERMINAL/INQUIRE
 $ ENDIF
 $! Every connection: make veetee wait when the type-ahead buffer fills.
@@ -87,9 +87,10 @@ $terminal_done:
   8-bit data, and veetee shows DEC Supplemental characters (é, ñ, £), which `/NOEIGHTBIT` would
   strip; a Telnet or LAT session gets Eightbit from the inquiry. Use `VT500_Series` with
   `--model vt520` or `--model vt525`. It sets any SSH client up as a VT400, not only veetee.
-- **Telnet (`_TNAn:`), LAT (`_LTAn:`) and serial lines** (`_TTAn:`, `_TXAn:`, the console) are
-  asked, so veetee answers as whichever model it is running. Over Telnet OpenVMS has already asked
-  at login; a serial line is asked only here.
+- **Telnet (`_TNAn:`), LAT (`_LTAn:`), DECnet `SET HOST` (`_RTAn:`) and serial lines**
+  (`_TTAn:`, `_TXAn:`, the console) are asked, so veetee answers as whichever model it is running.
+  Over Telnet OpenVMS has already asked at login; a serial line is asked only here. Over DECnet
+  the request goes back through the session `SET HOST` was typed in, to veetee.
 - **`/HOSTSYNC`** everywhere: OpenVMS sends XOFF when its type-ahead buffer fills, and veetee stops
   sending until XON — over Telnet, SSH and LAT from 1.5.0, and on a serial line through the port's
   flow control. Without it a long paste at the DCL prompt ends in `DATAOVERUN`.
@@ -97,9 +98,10 @@ $terminal_done:
 Left out on purpose: `/WRAP`, which OpenVMS sets and veetee's Auto Wrap matches; the page size,
 which SSH carries and applications change; and anything for Kermit, which sets the terminal as it
 needs during a transfer, or for printing, which `LPRINT.COM` ([[Printing]]) sets around the job.
-Check the result with `SHOW TERMINAL` over each connection you use. Over SSH on OpenVMS IA64
-(September 2026) it shows `VT400_Series` with `Eightbit`, `Soft Characters`, `Printer port` and
-`Hostsync`, and `DEC_CRT` to `DEC_CRT4` with the device type.
+Check the result with `SHOW TERMINAL` over each connection you use. Over SSH, LAT, Telnet and a
+DECnet `SET HOST 0` on OpenVMS IA64 (September 2026) it shows the same: `VT400_Series` with
+`Eightbit`, `Soft Characters`, `Printer port` and `Hostsync`, and `DEC_CRT` to `DEC_CRT4` — SSH
+by the device type it is told, the others by the inquiry.
 
 You can also set characteristics explicitly:
 
