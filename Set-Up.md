@@ -71,7 +71,8 @@ local echo, modem control, disconnect delay, transmit rate limit, auto answerbac
 answerback message (typed on the bottom line, up to 30 characters; F3 cancels) and whether it is
 concealed.
 
-**Printer** — printing is not available yet.
+**Printer** — its settings are kept, and printing itself is chosen in the window menu: see
+[[Printing]].
 
 **Keyboard** — typewriter or data processing keys, Caps or Shift Lock, auto repeat, keyclick,
 margin bell and warning bell volumes (high, low or off), character or key position mode, the

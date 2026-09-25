@@ -159,5 +159,5 @@ Ctrl+F5 (or Ctrl+Break) sends the answerback message.
 
 ## Not yet available
 
-Print Screen (F2) and the printer port are not available yet; see [[Roadmap]]. File transfer is
-available, with Kermit: see [[File Transfer]].
+Printing is available from 1.5.0 — Print Screen (F2) and the printer port, to a PDF or a real
+printer: see [[Printing]]. File transfer is available, with Kermit: see [[File Transfer]].

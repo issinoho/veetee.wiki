@@ -28,6 +28,7 @@ plus **Close Session** for a window with two sessions. **1.2.0** (24 September) 
 connection**: a star beside a saved connection makes it what veetee opens when started without
 one. **1.3.0** (24 September) added **Kermit file transfer**, in the window and from the command
 line ([[File Transfer]]), and fixed LAT sessions that ended on a paste over 255 characters.
+**1.5.0** (25 September) added **printing** ([[Printing]]) and honours XOFF from the host.
 **1.4.0** (25 September) made LAT survive lost frames — veetee sends again what the host has not
 acknowledged, and takes the host's messages in order — and gave Kermit long packets.
 
@@ -45,7 +46,7 @@ The distribution questions that were open before 1.0 are both settled:
 
 And these are what 1.0 ships with rather than fixes: serial line settings in Set-Up that are
 stored but not applied, two sessions in a window where a VT520 has four, printing left to after
-1.0, and an indicator status line not checked against real hardware. Two more wait on things
+1.0 (it came in 1.5.0), and an indicator status line not checked against real hardware. Two more wait on things
 nobody here has — whether a DECserver, Lantronix or Moxa answers RFC 2217 as `ser2net` does, and
 whether any OpenVMS application drives protected fields, which may be nothing at all.
 
@@ -60,9 +61,10 @@ Linux (GTK 4 on Wayland or X11) is the primary platform. Windows 10 and 11 are s
 
 ## After 1.0
 
-VT340 Sixel and ReGIS graphics, Tektronix 4010/4014, printer controller output to CUPS or PDF,
-X/Y/ZMODEM file transfer, scripting and macros.
+VT340 Sixel and ReGIS graphics, Tektronix 4010/4014, X/Y/ZMODEM file transfer, scripting and
+macros. Printing came in 1.5.0; still to come for it is passing a host's printer data through
+untouched, for someone with the DEC printer it was meant for.
 
 Kermit is released and being accepted against OpenVMS: everything passes against C-Kermit 9.0.300
 over Telnet and LAT, and SSH, serial, older C-Kermits and KERMIT-32 are still to try. Long
-packets came in 1.4.0; still open is honouring XOFF from the host while pasting.
+packets came in 1.4.0, and XOFF from the host is honoured from 1.5.0.

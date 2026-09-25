@@ -5,6 +5,7 @@
 - [[Windows]]
 - [[Connections]]
 - [[File Transfer]]
+- [[Printing]]
 - [[Using veetee]]
 - [[Set-Up]]
 - [[Keyboard]]

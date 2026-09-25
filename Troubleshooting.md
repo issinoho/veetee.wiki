@@ -75,9 +75,25 @@ more echoed, and a minute later veetee said the host had stopped answering. veet
 slot to 255 bytes, and OpenVMS drops the circuit when it gets one; it never sends more than 254
 itself, and neither does veetee now.
 
-Pasting a long line at the DCL prompt can still end in `-SYSTEM-W-DATAOVERUN, data overrun`. That
-is OpenVMS's type-ahead buffer overflowing because the paste arrived faster than DCL reads, and
-happens over any connection; paste less at a time.
+Pasting a lot at the DCL prompt can end in `-SYSTEM-W-DATAOVERUN, data overrun`: OpenVMS's
+type-ahead buffer overflowing because the paste arrived faster than DCL reads. From 1.5.0 veetee
+waits when OpenVMS asks it to, but OpenVMS only asks with `SET TERMINAL/HOSTSYNC`; set that (in
+`LOGIN.COM`, for good) and a long paste arrives whole, over Telnet, SSH or LAT.
+
+## Printing: nothing comes out, or the printer reports a paper size error
+
+- **A paper size error** means the printer was asked for paper it does not have loaded. From
+  1.5.0 veetee names the size on every job — your locale's, A4 or Letter — and plain paper, so
+  a printer whose own default is photo paper does not refuse it. Jobs already queued from before
+  may still ask for the wrong paper: cancel them with `cancel` or the printer's queue.
+- **Nothing comes out, and veetee said "Sent to …"**: the job reached CUPS; `lpstat -o` shows
+  whether it is stuck behind an earlier one, and `lpstat -p` what the printer says.
+- **The print dialog appears for every job**: choose the printer again with *Print to Printer…*,
+  which is what lets later jobs go straight to it.
+- **The host's printed text appears on the screen**: that was the case before 1.5.0, which
+  ignored printer controller mode.
+
+See [[Printing]].
 
 ## File transfer: text arrives with extra line breaks, or a cancelled file is left behind
 

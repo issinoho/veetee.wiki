@@ -14,6 +14,7 @@ available only as an explicit option.
 - [[Windows]] — the Windows build: what works and how it differs
 - [[Connections]] — local shell, Telnet, SSH, serial lines, recording sessions
 - [[File Transfer]] — sending and receiving files with Kermit
+- [[Printing]] — the printer port: PDF, a real printer, and printing from OpenVMS
 - [[Using veetee]] — the window, fonts, CRT effects, sound, scrolling, copy and paste
 - [[Set-Up]] — the terminal's own configuration screens (F3)
 - [[Keyboard]] — how a PC keyboard maps to the DEC LK401, the keymap editor, key programming
@@ -27,12 +28,12 @@ available only as an explicit option.
 
 ## Status
 
-**veetee 1.4.0** was released on 25 September 2026: LAT sessions survive lost frames, which froze them before, and Kermit file transfer ([[File Transfer]], from 1.3.0) gains long packets and runs much faster. If you use LAT, take 1.4.0. **1.0.0** was released on 17 September 2026. Every milestone from the plan is closed: M5
+**veetee 1.5.0** was released on 25 September 2026: printing, to a PDF or a real printer ([[Printing]]), and XOFF from the host honoured, so a long paste into OpenVMS no longer overruns. If you use LAT, take 1.4.0 or later.
 was the last, with LAT in 0.8.9 and RFC 2217 proved against `ser2net` in 0.8.11. vttest passes
 across the VT100–VT520 menus headless, and esctest2 runs at VT level 5 with every difference from
 xterm explained against a DEC manual reference.
 
-What 1.0 does not do is written down in [[Roadmap]]: printing, a third and fourth session, and the
+What 1.0 did not do is written down in [[Roadmap]]: printing (since added, in 1.5.0), a third and fourth session, and the
 Set-Up settings that are stored but not yet applied. From 1.0 the version follows Semantic
 Versioning.
 

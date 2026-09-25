@@ -55,9 +55,9 @@ Use `VT500_Series` with `--model vt520` or `--model vt525`.
 
 `/PRINTER_PORT` is there because `/DEVICE_TYPE` does not set everything the inquiry does. veetee's
 DA1 reports a printer port — parameter 2, as the hardware did — so a Telnet session comes up with
-`Printer port` set and an SSH session configured by device type alone does not. It only matters if
-something on the host drives the port, and a port is not a printer: DSR still answers
-`CSI ? 13 n`, no printer attached. If `SHOW TERMINAL` shows any other characteristic off that the
+`Printer port` set and an SSH session configured by device type alone does not. It matters when
+something on the host drives the port, which from 1.5.0 veetee prints — to a PDF or a real
+printer, and DSR then answers `CSI ? 10 n`, printer ready; see [[Printing]]. If `SHOW TERMINAL` shows any other characteristic off that the
 model has, add it the same way: `/EIGHT_BIT`, `/SOFT_CHARACTERS`, `/DEC_CRT4`.
 
 To see which of the two is happening on your own system, record a login and look for the request:
@@ -124,6 +124,10 @@ If a screen does not look right, please
 - If DCL line editing or EDT keys behave oddly, check `SHOW TERMINAL` for the device type and
   whether `ANSI_CRT`, `DEC_CRT` (2–4) and `EIGHT_BIT` are set.
 - Hold Screen (F1) holds output without losing any, which is handy for long `TYPE` output.
+- `SET TERMINAL/HOSTSYNC` — best in `LOGIN.COM` — lets OpenVMS ask veetee to wait when its
+  type-ahead buffer fills, which veetee honours from 1.5.0. Without it, a long paste at the DCL
+  prompt ends in `DATAOVERUN`; with it, 200 lines pasted into `CREATE` arrive whole.
+- To print a file on the printer at your desk, see the `LPRINT.COM` procedure in [[Printing]].
 - The default VT420 scrolls smoothly, which makes long output slow; choose Jump Scroll in Display
   [[Set-Up]] and Save if you prefer speed.
 - Double-click selects a whole file specification, ready to paste into a command.
