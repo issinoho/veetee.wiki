@@ -56,7 +56,8 @@ $ write sys$output esc+"[4i"
 $ set terminal/wrap/broadcast
 ```
 
-`@LPRINT REPORT.TXT` then prints it. `/NOWRAP` keeps the terminal driver from breaking long lines
+`@LPRINT REPORT.TXT` then prints it. Confirmed on OpenVMS (C-Kermit's host, MYI64, September
+2026). `/NOWRAP` keeps the terminal driver from breaking long lines
 at the screen width, and `/NOBROADCAST` keeps a broadcast message out of the middle of the job.
 
 An OpenVMS **print queue** is a different thing: its symbiont sends jobs to a printer on the
