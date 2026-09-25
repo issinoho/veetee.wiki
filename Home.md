@@ -27,7 +27,7 @@ available only as an explicit option.
 
 ## Status
 
-**veetee 1.3.0** was released on 24 September 2026: Kermit file transfer, in the window and from the command line ([[File Transfer]]), and a fix for LAT sessions that ended on a long paste. If you use LAT, take 1.3.0 — 1.1.0 and 1.1.1 in particular are worse than 1.0.0 for it. **1.0.0** was released on 17 September 2026. Every milestone from the plan is closed: M5
+**veetee 1.4.0** was released on 25 September 2026: LAT sessions survive lost frames, which froze them before, and Kermit file transfer ([[File Transfer]], from 1.3.0) gains long packets and runs much faster. If you use LAT, take 1.4.0. **1.0.0** was released on 17 September 2026. Every milestone from the plan is closed: M5
 was the last, with LAT in 0.8.9 and RFC 2217 proved against `ser2net` in 0.8.11. vttest passes
 across the VT100–VT520 menus headless, and esctest2 runs at VT level 5 with every difference from
 xterm explained against a DEC manual reference.

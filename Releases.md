@@ -44,7 +44,16 @@ circuit dropped — and nothing then noticed the circuit had gone, so the termin
 keys still clicking rather than saying it had been disconnected. All three were found from a trace
 of a real session, the tracing added in 1.1.0 being the part of it that worked.
 
-**1.3.0** (24 September 2026) is the current release: **Kermit file transfer**, with *Send File…*
+**1.4.0** (25 September 2026) is the current release, and **the one to take if you use LAT**.
+In 1.3.0 a LAT session froze for good the moment one frame to the host went missing — within
+minutes over Wi-Fi — and a message from the host that went missing left a hole in the text on the
+screen. veetee now sends again what the host has not acknowledged, takes the host's messages in
+order, and packs its data five slots to a LAT message. Kermit gains **long packets**, up to 9 KB
+where the other Kermit offers them. Together, a 20 MB transfer to OpenVMS over LAT, which 1.3.0
+could not finish, took 31 minutes on the cable and 16 over Wi-Fi. All of it was found and
+confirmed with `VEETEE_LAT_TRACE` against a real OpenVMS system.
+
+**1.3.0** (24 September 2026): **Kermit file transfer**, with *Send File…*
 and *Receive File…* in the window and `vt-headless kermit` on the command line, over whatever
 connection a session has — see [[File Transfer]]. It is tested against C-Kermit on OpenVMS over
 Telnet and LAT, and against C-Kermit and G-Kermit on Linux. It also fixes LAT for anyone who
@@ -82,7 +91,7 @@ The PPA covers 26.04 alone because the gtk-rs crates need Rust 1.92 and 24.04's 
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
-sudo apt install ./veetee_1.3.0-1_amd64.deb
+sudo apt install ./veetee_1.4.0-1_amd64.deb
 ```
 
 The Linux binaries are built on Ubuntu 24.04 and need GTK 4.14+ and libadwaita 1.5+ at run time.
@@ -93,7 +102,7 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 
 1. Update `version` in the workspace `Cargo.toml` and the workspace dependency versions.
 2. Move the *Unreleased* notes in `CHANGELOG.md` under a heading for the new version.
-3. Commit, then tag and push: `git tag -a v1.3.0 -m "veetee 1.3.0" && git push origin v1.3.0`.
+3. Commit, then tag and push: `git tag -a v1.4.0 -m "veetee 1.4.0" && git push origin v1.4.0`.
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
      tarball, `.deb` and `.rpm` with `cargo xtask dist`;

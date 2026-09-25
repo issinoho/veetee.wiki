@@ -89,8 +89,25 @@ happens over any connection; paste less at a time.
 - **A line like `9 S~/ @-#&3~^>J)0___N"D7@H` appears on the screen** when the host was told to
   `SEND` before *Receive File…* was chosen. It is the host's Kermit announcing itself; it is
   harmless, and the transfer goes ahead.
-- **Transfers are slow**, about 25 KB/s on a LAN: veetee sends short packets one at a time. See
-  [[File Transfer]].
+- **Transfers are slow**: before 1.4.0, or with a Kermit that does not offer long packets, packets
+  are 94 bytes, about 25 KB/s on a LAN. See [[File Transfer]].
+- **A transfer over LAT stops part way, or crawls**: fixed in 1.4.0. A lost frame froze the
+  session, and lost messages from the host drained veetee's allowance until it sent a slot every
+  three seconds. See below.
+
+## LAT: a session freezes, or text goes missing
+
+**Fixed in 1.4.0.** A LAT session froze for good the moment one frame from veetee to the host was
+lost: OpenVMS takes a circuit's messages only in order, so it went on acknowledging and discarded
+everything after the gap, and veetee never sent anything again. Over Wi-Fi that happened within
+minutes of a login. The other way round, a message from the host that went missing was skipped, so
+the text it carried never reached the screen. veetee now sends again what the host has not
+acknowledged after a second, and holds what arrives after a gap until the host sends the missing
+message again. If a host takes nothing at all for half a minute, the session ends saying the host
+stopped accepting what veetee sends, rather than freezing.
+
+A trace (`VEETEE_LAT_TRACE`, below) counts the retransmissions as `resent=` in its totals, and
+losses from the host as `missed=`, which should stay at nought.
 
 ## LAT: a session goes quiet after a while
 

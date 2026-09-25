@@ -62,9 +62,12 @@ not arrive complete is removed.
 
 ## Limits
 
-- **Speed.** Packets are short and sent one at a time, so a transfer runs at about 25–30 KB/s on
-  a LAN whatever the line could do: 20 MB took 11 to 14 minutes to OpenVMS over Telnet. On a
-  serial line at 9600 baud the line is the limit anyway.
+- **Speed.** From 1.4.0, packets are up to 9 KB where the other Kermit offers long packets, as
+  C-Kermit and G-Kermit do: they start small and grow while they get through, and shrink when
+  one has to be sent again, so a slow line settles on what it can carry. 20 MB to OpenVMS over
+  LAT took 16 minutes over Wi-Fi and 31 on the cable, the pace there being the host's. With short
+  packets (1.3.0, or a Kermit without long packets) it was about 25–30 KB/s on a LAN. On a serial
+  line at 9600 baud the line is the limit anyway.
 - **A cancelled transfer to C-Kermit can leave a partial file.** C-Kermit's default,
   `SET FILE INCOMPLETE AUTO`, keeps an incomplete *binary* file even when told to throw it away.
   `SET FILE INCOMPLETE DISCARD` at the host's prompt stops that.
