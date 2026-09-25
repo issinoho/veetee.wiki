@@ -28,9 +28,9 @@ plus **Close Session** for a window with two sessions. **1.2.0** (24 September) 
 connection**: a star beside a saved connection makes it what veetee opens when started without
 one. **1.3.0** (24 September) added **Kermit file transfer**, in the window and from the command
 line ([[File Transfer]]), and fixed LAT sessions that ended on a paste over 255 characters.
-**1.5.0** (25 September) added **printing** ([[Printing]]) and honours XOFF from the host.
 **1.4.0** (25 September) made LAT survive lost frames — veetee sends again what the host has not
 acknowledged, and takes the host's messages in order — and gave Kermit long packets.
+**1.5.0** (25 September) added **printing** ([[Printing]]) and honours XOFF from the host.
 
 The distribution questions that were open before 1.0 are both settled:
 
