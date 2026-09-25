@@ -27,8 +27,8 @@ $ SHOW TERMINAL
 
 `/INQUIRE` sends a Device Attributes request; veetee answers as the selected model (a VT420 by
 default, see [[Terminal Models]]), and OpenVMS sets the device type and its capabilities from the
-reply. To make this permanent, put `SET TERMINAL/INQUIRE` in `LOGIN.COM`, guarded by
-`F$MODE() .EQS. "INTERACTIVE"`.
+reply. To make it permanent, and to cover SSH, which cannot be asked, use the block in
+[LOGIN.COM](#logincom) below.
 
 With `--model vt520` or `--model vt525` the reply identifies a VT500-series terminal instead, for
 applications that use VT500 features such as colour.
@@ -42,23 +42,13 @@ ignored as well. The device keeps the type it was created with — a VT102 on Op
 TCP/IP Services — and `SHOW TERMINAL` then reports `No Eightbit`, `No Soft Characters` and none of
 `DEC_CRT2`, `DEC_CRT3` or `DEC_CRT4`, whatever model veetee is set to.
 
-Set the type explicitly for those devices in `LOGIN.COM`, so Telnet sessions go on configuring
-themselves:
-
-```
-$ tt = F$GETDVI("TT","DEVNAM")
-$ IF F$LOCATE("FTA",tt) .LT. F$LENGTH(tt) THEN -
-      SET TERMINAL/DEVICE_TYPE=VT400_Series/PRINTER_PORT
-```
-
-Use `VT500_Series` with `--model vt520` or `--model vt525`.
-
-`/PRINTER_PORT` is there because `/DEVICE_TYPE` does not set everything the inquiry does. veetee's
-DA1 reports a printer port — parameter 2, as the hardware did — so a Telnet session comes up with
-`Printer port` set and an SSH session configured by device type alone does not. It matters when
-something on the host drives the port, which from 1.5.0 veetee prints — to a PDF or a real
-printer, and DSR then answers `CSI ? 10 n`, printer ready; see [[Printing]]. If `SHOW TERMINAL` shows any other characteristic off that the
-model has, add it the same way: `/EIGHT_BIT`, `/SOFT_CHARACTERS`, `/DEC_CRT4`.
+So for those devices the type is set by hand, as the [LOGIN.COM](#logincom) block below does.
+`/PRINTER_PORT` and `/SOFT_CHARACTERS` are in it because `/DEVICE_TYPE` does not set everything
+the inquiry does: veetee's DA1 reports a printer port — parameter 2, as the hardware did — and
+soft characters, so a Telnet session comes up with both set and an SSH session configured by
+device type alone does not. The printer port matters when something on the host drives it, which
+from 1.5.0 veetee prints — to a PDF or a real printer, and DSR then answers `CSI ? 10 n`, printer
+ready; see [[Printing]].
 
 To see which of the two is happening on your own system, record a login and look for the request:
 
@@ -68,6 +58,48 @@ veetee --record inquire.vtrec --ssh system@vms1
 
 Over Telnet the recording holds an `H` line carrying `ESC [ c` and the `R` line answering it, for
 a VT420 `ESC [ ? 64;1;2;6;7;8;9;15;18;21 c`. Over SSH it has neither, and no `R` lines at all.
+
+### LOGIN.COM
+
+Everything above, and what printing and pasting need, in one block for `LOGIN.COM`:
+
+```
+$! Terminal settings for veetee.
+$ IF F$MODE() .NES. "INTERACTIVE" THEN GOTO terminal_done
+$ tt = F$GETDVI("TT","DEVNAM")
+$ IF F$LOCATE("FTA",tt) .LT. F$LENGTH(tt)
+$ THEN
+$!  SSH: OpenVMS asks the terminal nothing, so say what it is.
+$   SET TERMINAL/DEVICE_TYPE=VT400_Series/EIGHTBIT -
+        /SOFT_CHARACTERS/PRINTER_PORT
+$ ELSE
+$!  Telnet, LAT, serial: the terminal answers for itself.
+$   SET TERMINAL/INQUIRE
+$ ENDIF
+$! Every connection: make veetee wait when the type-ahead buffer fills.
+$ SET TERMINAL/HOSTSYNC
+$terminal_done:
+```
+
+- **`F$MODE()`**: `LOGIN.COM` runs for batch and network jobs too, which have no terminal. The
+  `GOTO` skips only this block.
+- **SSH (`_FTAn:`)** is told the type, since OpenVMS cannot ask. `/EIGHTBIT` because SSH carries
+  8-bit data, and veetee shows DEC Supplemental characters (é, ñ, £), which `/NOEIGHTBIT` would
+  strip; a Telnet or LAT session gets Eightbit from the inquiry. Use `VT500_Series` with
+  `--model vt520` or `--model vt525`. It sets any SSH client up as a VT400, not only veetee.
+- **Telnet (`_TNAn:`), LAT (`_LTAn:`) and serial lines** (`_TTAn:`, `_TXAn:`, the console) are
+  asked, so veetee answers as whichever model it is running. Over Telnet OpenVMS has already asked
+  at login; a serial line is asked only here.
+- **`/HOSTSYNC`** everywhere: OpenVMS sends XOFF when its type-ahead buffer fills, and veetee stops
+  sending until XON — over Telnet, SSH and LAT from 1.5.0, and on a serial line through the port's
+  flow control. Without it a long paste at the DCL prompt ends in `DATAOVERUN`.
+
+Left out on purpose: `/WRAP`, which OpenVMS sets and veetee's Auto Wrap matches; the page size,
+which SSH carries and applications change; and anything for Kermit, which sets the terminal as it
+needs during a transfer, or for printing, which `LPRINT.COM` ([[Printing]]) sets around the job.
+Check the result with `SHOW TERMINAL` over each connection you use. Over SSH on OpenVMS IA64
+(September 2026) it shows `VT400_Series` with `Eightbit`, `Soft Characters`, `Printer port` and
+`Hostsync`, and `DEC_CRT` to `DEC_CRT4` with the device type.
 
 You can also set characteristics explicitly:
 
