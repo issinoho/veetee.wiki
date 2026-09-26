@@ -159,5 +159,8 @@ Ctrl+F5 (or Ctrl+Break) sends the answerback message.
 
 ## Not yet available
 
-Printing is available from 1.5.0 — Print Screen (F2) and the printer port, to a PDF or a real
-printer: see [[Printing]]. File transfer is available, with Kermit: see [[File Transfer]].
+A third and fourth session in a window (a VT520 has four), Sixel and ReGIS graphics, the
+Tektronix modes, XMODEM, YMODEM and ZMODEM, and the few Set-Up settings listed under *What takes
+effect* in [[Set-Up]]. Printing (from 1.5.0, [[Printing]]), Kermit file transfer (from 1.3.0,
+[[File Transfer]]) and a serial line set from Communications Set-Up (from 1.6.0, [[Connections]])
+are all available.

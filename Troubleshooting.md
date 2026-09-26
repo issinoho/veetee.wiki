@@ -41,6 +41,15 @@ OpenGL (some virtual machines), switch them off under *Screen* in the window men
 - Windows: use the name Device Manager shows under *Ports (COM & LPT)*, e.g. `--serial COM3`.
 - Garbled text usually means a speed or parity mismatch; see [[Connections]].
 
+## Serial line: rubbish after a speed change
+
+The two ends are at different speeds. veetee changes its end when you leave Communications
+Set-Up (the subtitle and a message say what it set); the host's end changes with
+`SET TERMINAL/SPEED`, or at the next login on a port with `Autobaud`. Set Set-Up's Transmit speed
+to match the host and press Return. Closing the window does not log out a serial session, so a
+host left at 19200 is still at 19200 next time. A host's DECSCS is acted on only at VT500 level,
+and OpenVMS's `SET TERMINAL/INQUIRE` selects VT200 mode: see [[Connections]].
+
 ## LAT: cannot listen for services, or cannot connect
 
 - **"LAT needs CAP_NET_RAW"**: the helper that opens the socket has not been granted it. Run

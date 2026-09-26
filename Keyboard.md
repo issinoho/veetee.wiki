@@ -17,6 +17,7 @@ built-in map.
 | F4 | Session — moves the keyboard to the other session |
 | F5 or Break | Break |
 | Scroll Lock | Do — the EVE and TPU command line |
+| Ctrl+F2 or Ctrl+Print Screen | Auto print on or off ([[Printing]]) |
 | Ctrl+F5 or Ctrl+Break | Answerback |
 | F6–F12 | F6–F12 |
 | Shift+F1–F10 | F11–F20 (Shift+F5 = **Help**, Shift+F6 = **Do**) |
@@ -123,9 +124,9 @@ PC keys are GDK key names with `Ctrl+`, `Shift+` and `Alt+` prefixes. DEC names 
 `kp0`–`kp9`, `kp-comma`, `kp-minus`, `kp-period`, `kp-enter`, `find`, `insert-here`, `remove`,
 `select`, `prev-screen`, `next-screen`, `up`, `down`, `left`, `right`, `f6`–`f20`, `help`, `do`,
 `delete`, `return`, `tab`, `escape`,
-`udk6`–`udk20`, and the local functions `hold-screen`, `print-screen`, `set-up`, `session`, `break`,
-`answerback`, `copy`, `paste`, `mark-checkpoint`, `pan-up`, `pan-down`, `pan-prev-page` and
-`pan-next-page`.
+`udk6`–`udk20`, and the local functions `hold-screen`, `print-screen`, `auto-print`, `set-up`, `session`,
+`break`, `answerback`, `copy`, `paste`, `mark-checkpoint`, `pan-up`, `pan-down`, `pan-prev-page`,
+`pan-next-page`, `review-back`, `review-forward` and `search`.
 
 ## User-defined and programmed keys
 

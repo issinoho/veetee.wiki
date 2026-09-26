@@ -34,7 +34,8 @@ across the VT100–VT520 menus headless, and esctest2 runs at VT level 5 with ev
 xterm explained against a DEC manual reference.
 
 What 1.0 did not do is written down in [[Roadmap]]: printing (since added, in 1.5.0), a third and fourth session, and the
-Set-Up settings that are stored but not yet applied. From 1.0 the version follows Semantic
+Set-Up settings that are stored but not applied — fewer now, the serial line's being applied from
+1.6.0. From 1.0 the version follows Semantic
 Versioning.
 
 Features:
