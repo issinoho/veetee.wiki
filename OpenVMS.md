@@ -33,6 +33,13 @@ reply. To make it permanent, and to cover SSH, which cannot be asked, use the bl
 With `--model vt520` or `--model vt525` the reply identifies a VT500-series terminal instead, for
 applications that use VT500 features such as colour.
 
+`/INQUIRE` also **puts the terminal in VT200 mode**: after the reply OpenVMS sends
+`CSI 62 " p` (DECSCL, VT200 mode) and 7-bit controls, over Telnet, LAT and serial lines alike,
+and veetee, like a DEC terminal, then works at that level until told otherwise. It matters only
+for what a host sends above it — the VT500 series' DECSCS, which sets the line's speed, among
+them; a procedure that uses one selects the level first with `CSI 65;1 " p`, which also resets
+the terminal.
+
 ### SSH sessions need the device type set by hand
 
 `/INQUIRE` only reaches a terminal over Telnet, on the `_TNAn:` devices. On the pseudo-terminals
@@ -98,8 +105,9 @@ $terminal_done:
 Left out on purpose: `/WRAP`, which OpenVMS sets and veetee's Auto Wrap matches; the page size,
 which SSH carries and applications change; and anything for Kermit, which sets the terminal as it
 needs during a transfer, or for printing, which `LPRINT.COM` ([[Printing]]) sets around the job.
-Check the result with `SHOW TERMINAL` over each connection you use. Over SSH, LAT, Telnet and a
-DECnet `SET HOST 0` on OpenVMS IA64 (September 2026) it shows the same: `VT400_Series` with
+Check the result with `SHOW TERMINAL` over each connection you use. Over SSH, LAT, Telnet, a
+DECnet `SET HOST 0` and a serial terminal port (`_TTA0:`) on OpenVMS IA64 (September 2026) it
+shows the same: `VT400_Series` with
 `Eightbit`, `Soft Characters`, `Printer port` and `Hostsync`, and `DEC_CRT` to `DEC_CRT4` — SSH
 by the device type it is told, the others by the inquiry.
 
