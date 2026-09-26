@@ -28,7 +28,7 @@ available only as an explicit option.
 
 ## Status
 
-**veetee 1.6.0** was released on 26 September 2026: Communications Set-Up sets a serial line as on the terminal, from Set-Up or from the host ([[Connections]]), and Printer Set-Up gains print mode, extent and terminator ([[Printing]]). 1.5.0 brought printing and XOFF from the host. If you use LAT, take 1.4.0 or later.
+**veetee 1.7.0** was released on 26 September 2026: manual pages (`man veetee`, `man vt-headless`) and `--version`. 1.6.0 made Communications Set-Up set a serial line as on the terminal, from Set-Up or from the host ([[Connections]]), and gave Printer Set-Up print mode, extent and terminator ([[Printing]]). 1.5.0 brought printing and XOFF from the host. If you use LAT, take 1.4.0 or later.
 was the last, with LAT in 0.8.9 and RFC 2217 proved against `ser2net` in 0.8.11. vttest passes
 across the VT100–VT520 menus headless, and esctest2 runs at VT level 5 with every difference from
 xterm explained against a DEC manual reference.

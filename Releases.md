@@ -44,7 +44,12 @@ circuit dropped — and nothing then noticed the circuit had gone, so the termin
 keys still clicking rather than saying it had been disconnected. All three were found from a trace
 of a real session, the tracing added in 1.1.0 being the part of it that worked.
 
-**1.6.0** (26 September 2026) is the current release: **Set-Up drives the line and the printer**.
+**1.7.0** (26 September 2026) is the current release: **manual pages and `--version`**.
+`man veetee` and `man vt-headless` come with the .deb, the .rpm, the PPA package and the tarball,
+both programs print their version with `-v` (`--version`), and the About box names its author and
+gives the licence as MIT or Apache-2.0.
+
+**1.6.0** (26 September 2026): **Set-Up drives the line and the printer**.
 Communications Set-Up sets a serial line's speed, data format and flow control, as on the
 terminal: `--serial` opens with the saved Set-Up, leaving Set-Up changes the line at once, and a
 host can change it with DECSCS, DECSPP and DECSFC at VT500 level. It was proved on a USB serial
@@ -106,7 +111,7 @@ The PPA covers 26.04 alone because the gtk-rs crates need Rust 1.92 and 24.04's 
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
-sudo apt install ./veetee_1.6.0-1_amd64.deb
+sudo apt install ./veetee_1.7.0-1_amd64.deb
 ```
 
 The Linux binaries are built on Ubuntu 24.04 and need GTK 4.14+ and libadwaita 1.5+ at run time.
@@ -117,7 +122,7 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 
 1. Update `version` in the workspace `Cargo.toml` and the workspace dependency versions.
 2. Move the *Unreleased* notes in `CHANGELOG.md` under a heading for the new version.
-3. Commit, then tag and push: `git tag -a v1.6.0 -m "veetee 1.6.0" && git push origin v1.6.0`.
+3. Commit, then tag and push: `git tag -a v1.7.0 -m "veetee 1.7.0" && git push origin v1.7.0`.
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
      tarball, `.deb` and `.rpm` with `cargo xtask dist`;
