@@ -69,10 +69,13 @@ inactive session update method.
 **Communications** — transmit and receive speed, XOFF point, data bits and parity, stop bits,
 local echo, modem control, disconnect delay, transmit rate limit, auto answerback, the
 answerback message (typed on the bottom line, up to 30 characters; F3 cancels) and whether it is
-concealed.
+concealed. On a serial line, or a terminal server's line asked for with RFC 2217, the transmit
+speed, data format, stop bits and XOFF set the line when you leave Set-Up, from 1.6.0 — see
+[[Connections]].
 
-**Printer** — its settings are kept, and printing itself is chosen in the window menu: see
-[[Printing]].
+**Printer** — Print Mode (normal, auto print or controller), Print Extent (the full page or the
+scrolling region) and Print Terminator (a form feed after each print, or none), from 1.6.0. Where
+print jobs go is chosen in the window menu: see [[Printing]].
 
 **Keyboard** — typewriter or data processing keys, Caps or Shift Lock, auto repeat, keyclick,
 margin bell and warning bell volumes (high, low or off), character or key position mode, the
@@ -85,7 +88,7 @@ clear a tab stop (there is never a tab in column 1).
 ## What takes effect
 
 Most settings change the terminal when you leave Set-Up. Some are kept, saved and restored but do
-not change veetee's behaviour yet: serial line settings (use the `--serial` options), modem
+not change veetee's behaviour yet: the receive speed and XOFF threshold, modem
 control, refresh rate, printer assignment, user features lock, and the compose, Alt, F5 and `,<`
 `<>` `` `~ `` key options. The
 [compatibility matrix](https://github.com/issinoho/veetee/blob/main/docs/compat-matrix.md) lists
@@ -128,7 +131,7 @@ reach **OK** or **Cancel**, and Return. Pressing F3 in a dialog accepts it and l
 
 Dimmed items are features veetee does not have: the clock, calculator and character set display,
 banner message, session names and page allocation, colour assignment, the ASCII emulations,
-printer settings, key definition, PC keyboards, and Set-Up in languages other than English.
+the printer's port, cable and character sets, key definition, PC keyboards, and Set-Up in languages other than English.
 
 ## Display Controls
 

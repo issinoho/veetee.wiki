@@ -23,8 +23,13 @@ lines it shows.
 
 ## Printing the screen
 
-**F2**, or *Print Screen* in the window menu, prints the scrolling region — or the whole page, if
-the host has set DECPEX — followed by a form feed if it has set DECPFF.
+**F2**, or *Print Screen* in the window menu, prints the whole page on a VT420 and the scrolling
+region on a VT500 model, their factory Print Extent; Printer Set-Up, or the host with DECPEX,
+changes it. Print Terminator in Printer Set-Up, or DECPFF, adds a form feed after it.
+
+**Ctrl+F2** (or Ctrl+Print) turns auto print on and off, as on the VT420, and Printer Set-Up's
+Print Mode shows and sets normal, auto print or printer controller mode; leaving auto print or
+controller mode prints what it had gathered.
 
 ## What the host can print
 

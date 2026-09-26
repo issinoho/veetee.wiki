@@ -121,18 +121,36 @@ On Windows the client runs on a pseudo console, which reads its output as UTF-8 
 ## Serial lines
 
 ```sh
-veetee --serial /dev/ttyUSB0                                  # 9600 8N1, XON/XOFF
+veetee --serial /dev/ttyUSB0                                  # the saved Set-Up: 9600 8N1, XON/XOFF
 veetee --serial /dev/ttyUSB0 -b 19200 -d 7 -p e -s 1 -f h     # picocom-style options
 veetee --serial COM3                                          # Windows
 ```
 
-| Option | Values | Default (DEC factory Set-Up) |
+| Option | Values | Default (saved Set-Up, else DEC factory) |
 |--------|--------|------------------------------|
 | `-b`, `--baud` | bits per second | 9600 |
 | `-d`, `--databits` | 5, 6, 7, 8 | 8 |
 | `-p`, `--parity` | `n` none, `e` even, `o` odd, `m` mark, `s` space | `n` |
 | `-s`, `--stopbits` | 1, 2 | 1 |
 | `-f`, `--flow` | `x` XON/XOFF, `h` RTS/CTS, `n` none | `x` |
+
+The line comes from **Communications Set-Up**, as on the terminal (from 1.6.0): `--serial` opens
+with the saved Set-Up, and the options change what they name for that connection, as does a saved
+connection's own line. Set-Up then shows what the line is doing, and leaving Set-Up with a new
+speed, data format, stop bits or XOFF changes the line at once — the window's subtitle follows,
+and a port that refuses a setting is left as it was, with a message. On a VT500 model the host
+can change the line too, with DECSCS, DECSPP and DECSFC; OpenVMS's `SET TERMINAL/INQUIRE` puts the
+terminal in VT200 mode, so a procedure selects VT500 level first:
+
+```
+$ esc[0,8]=27
+$ write sys$output esc+"[65;1""p"+esc+"[1;7*r"     ! VT500 level, then 19200 baud
+$ set terminal/speed=19200
+```
+
+To change the speed of an OpenVMS terminal port by hand, change it at the host
+(`SET TERMINAL/SPEED`) and then in Set-Up; on a port with `Autobaud`, log out, change Set-Up,
+and press Return at the login. Set-Up's DSR and DTR flow control are RTS/CTS on the port.
 
 The port is opened for exclusive use. F5 sends a line break. F1 (Hold Screen) stops reading, so
 the host is flow-controlled just as with the Hold Screen key on a real terminal.
@@ -154,7 +172,8 @@ veetee --telnet decserver:2001 --baud 19200 --parity e --flow h
 ```
 
 F5 then sends a real line break down that line rather than a Telnet BREAK, and a saved connection
-keeps the settings. The option is offered only when line settings are given, so an ordinary host
+keeps the settings. Leaving Communications Set-Up with new ones asks the server for them again,
+while connected (from 1.6.0). The option is offered only when line settings are given, so an ordinary host
 never sees it.
 
 ## LAT

@@ -31,6 +31,8 @@ line ([[File Transfer]]), and fixed LAT sessions that ended on a paste over 255 
 **1.4.0** (25 September) made LAT survive lost frames — veetee sends again what the host has not
 acknowledged, and takes the host's messages in order — and gave Kermit long packets.
 **1.5.0** (25 September) added **printing** ([[Printing]]) and honours XOFF from the host.
+**1.6.0** (26 September) made **Communications Set-Up set the serial line**, from Set-Up or the
+host, and gave Printer Set-Up its print mode, extent and terminator.
 
 The distribution questions that were open before 1.0 are both settled:
 
@@ -44,8 +46,8 @@ The distribution questions that were open before 1.0 are both settled:
   `flatpak-spawn`, and writing logs where the user asks. Narrowing those to suit one store was not
   worth it. The Flatpak bundle is unaffected and still ships with every release.
 
-And these are what 1.0 ships with rather than fixes: serial line settings in Set-Up that are
-stored but not applied, two sessions in a window where a VT520 has four, printing left to after
+And these are what 1.0 ships with rather than fixes: serial line settings in Set-Up that were
+stored but not applied (they are from 1.6.0), two sessions in a window where a VT520 has four, printing left to after
 1.0 (it came in 1.5.0), and an indicator status line not checked against real hardware. Two more wait on things
 nobody here has — whether a DECserver, Lantronix or Moxa answers RFC 2217 as `ser2net` does, and
 whether any OpenVMS application drives protected fields, which may be nothing at all.
