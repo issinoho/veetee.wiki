@@ -88,9 +88,26 @@ clear a tab stop (there is never a tab in column 1).
 ## What takes effect
 
 Most settings change the terminal when you leave Set-Up. Some are kept, saved and restored but do
-not change veetee's behaviour yet: the receive speed and XOFF threshold, modem
-control, refresh rate, printer assignment, user features lock, and the compose, Alt, F5 and `,<`
-`<>` `` `~ `` key options. The
+not change veetee's behaviour yet: the receive speed and XOFF threshold, modem speeds, refresh
+rate, printer assignment, user features lock, and the compose, Alt, F5 and `,<` `<>` `` `~ `` key
+options, which veetee's keymap decides instead.
+
+From 1.9.0 these act, as on the VT500 series:
+
+- **Zero font** (DECSZS): an oval zero, the default, a slashed zero, or a zero with a dot. The
+  VT420 and earlier keep the slashed zero veetee's fonts draw.
+- **Transmit rate limit** (DECSTRL, with *Limited transmit*, DECXRLM): what veetee sends goes at
+  150, 50 or 30 characters a second, keys that send sequences at the function-key rate; Kermit
+  transfers are not limited.
+- **Modem control** (DECMCM) and the **disconnect delay** (DECSDDT), on a serial line: nothing is
+  sent or received while DSR is off, with *Waiting for DSR* in the subtitle; DSR going off ends the
+  session, and carrier going off after 2 seconds, 60 ms or never. Some USB adapters' cables loop
+  DTR back to DSR, so DSR is always on and the session never ends by it.
+- **Overscan** (DECOSCNM, VT510 and VT520): the page's background fills the window.
+- **Host wake-up** (DECHWUM, on from the factory): host output wakes the screen from the CRT saver;
+  off, only a key does.
+- **Energy saver** (DECSEST): once the CRT saver has run its time, veetee stops drawing until
+  woken. The
 [compatibility matrix](https://github.com/issinoho/veetee/blob/main/docs/compat-matrix.md) lists
 the details.
 

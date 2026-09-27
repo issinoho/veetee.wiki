@@ -34,7 +34,9 @@ acknowledged, and takes the host's messages in order — and gave Kermit long pa
 **1.6.0** (26 September) made **Communications Set-Up set the serial line**, from Set-Up or the
 host, and gave Printer Set-Up its print mode, extent and terminator. **1.7.0** (26 September)
 added manual pages and `--version`. **1.8.0** (27 September) brought **four sessions** to the
-VT520 and VT525, with session icons, and parity errors shown on a serial line.
+VT520 and VT525, with session icons, and parity errors shown on a serial line. **1.9.0**
+(27 September) made the Set-Up settings that were stored only act: zero style, transmit rate
+limit, modem control, overscan, host wake-up and the energy saver.
 
 The distribution questions that were open before 1.0 are both settled:
 

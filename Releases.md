@@ -44,7 +44,13 @@ circuit dropped — and nothing then noticed the circuit had gone, so the termin
 keys still clicking rather than saying it had been disconnected. All three were found from a trace
 of a real session, the tracing added in 1.1.0 being the part of it that worked.
 
-**1.8.0** (27 September 2026) is the current release: **four sessions**. A VT520 or VT525
+**1.9.0** (27 September 2026) is the current release: **the stored-only Set-Up settings act**.
+The zero style draws an oval, slashed or dotted zero; the transmit rate limit paces what veetee
+sends; modem control watches a serial line's DSR and carrier; overscan, host wake-up and the
+energy saver do what the VT500 series does. Two defaults change to DEC's: a VT500 model's zero
+is oval, and host wake-up is on. See [[Set-Up]].
+
+**1.8.0** (27 September 2026): **four sessions**. A VT520 or VT525
 window holds four sessions, each on a connection of its own — New Session asks where — with two
 on the screen at once, Ctrl+F4 for one window or two, Alt+1 to Alt+4 to go to one, and session
 icons that blink when one out of sight has news; accepted on OpenVMS. A serial line shows a
@@ -118,7 +124,7 @@ The PPA covers 26.04 alone because the gtk-rs crates need Rust 1.92 and 24.04's 
 
 ```sh
 sha256sum -c SHA256SUMS --ignore-missing
-sudo apt install ./veetee_1.8.0-1_amd64.deb
+sudo apt install ./veetee_1.9.0-1_amd64.deb
 ```
 
 The Linux binaries are built on Ubuntu 24.04 and need GTK 4.14+ and libadwaita 1.5+ at run time.
@@ -129,7 +135,7 @@ The Windows zip is built with MSYS2 (UCRT64) and runs on Windows 10 1809 or late
 
 1. Update `version` in the workspace `Cargo.toml` and the workspace dependency versions.
 2. Move the *Unreleased* notes in `CHANGELOG.md` under a heading for the new version.
-3. Commit, then tag and push: `git tag -a v1.8.0 -m "veetee 1.8.0" && git push origin v1.8.0`.
+3. Commit, then tag and push: `git tag -a v1.9.0 -m "veetee 1.9.0" && git push origin v1.9.0`.
 4. The **Release** workflow runs three jobs:
    - **linux** checks that the tag matches the crate version, runs the tests and builds the
      tarball, `.deb` and `.rpm` with `cargo xtask dist`;
