@@ -77,9 +77,9 @@ not arrive complete is removed.
   never ends a command and Ctrl+C and Ctrl+Y do not get you out; a session stuck there has to be
   stopped (`STOP/ID`) from another. veetee needs nothing: eighth-bit prefixing is always asked
   for, and a binary file crosses a seven-bit line intact.
-- **Tested against** C-Kermit 9.0.300 on OpenVMS IA64 over Telnet, LAT and a serial line at 9600
-  baud, 8N1 and 7E1 (a USB adapter to a terminal port), and C-Kermit 10 and G-Kermit 2.01 on Linux. Not yet
-  against KERMIT-32, or over SSH to OpenVMS.
+- **Tested against** C-Kermit 9.0.300 on OpenVMS IA64 over every connection veetee has — Telnet,
+  SSH, LAT and a serial line at 9600 baud, 8N1 and 7E1 (a USB adapter to a terminal port) — and
+  C-Kermit 10 and G-Kermit 2.01 on Linux. Not yet against KERMIT-32.
 
 ## Without the window
 
