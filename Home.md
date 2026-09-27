@@ -28,12 +28,12 @@ available only as an explicit option.
 
 ## Status
 
-**veetee 1.7.0** was released on 26 September 2026: manual pages (`man veetee`, `man vt-headless`) and `--version`. 1.6.0 made Communications Set-Up set a serial line as on the terminal, from Set-Up or from the host ([[Connections]]), and gave Printer Set-Up print mode, extent and terminator ([[Printing]]). 1.5.0 brought printing and XOFF from the host. If you use LAT, take 1.4.0 or later.
+**veetee 1.8.0** was released on 27 September 2026: four sessions on a VT520 or VT525, each on its own connection, with session icons ([Sessions](Using-veetee#sessions)), and a serial line's parity errors shown as the error character. 1.7.0 added manual pages and `--version`. 1.6.0 made Communications Set-Up set a serial line as on the terminal, from Set-Up or from the host ([[Connections]]), and gave Printer Set-Up print mode, extent and terminator ([[Printing]]). 1.5.0 brought printing and XOFF from the host. If you use LAT, take 1.4.0 or later.
 was the last, with LAT in 0.8.9 and RFC 2217 proved against `ser2net` in 0.8.11. vttest passes
 across the VT100–VT520 menus headless, and esctest2 runs at VT level 5 with every difference from
 xterm explained against a DEC manual reference.
 
-What 1.0 did not do is written down in [[Roadmap]]: printing (since added, in 1.5.0), a third and fourth session, and the
+What 1.0 did not do is written down in [[Roadmap]]: printing (since added, in 1.5.0), a third and fourth session (since added, in 1.8.0), and the
 Set-Up settings that are stored but not applied — fewer now, the serial line's being applied from
 1.6.0. From 1.0 the version follows Semantic
 Versioning.

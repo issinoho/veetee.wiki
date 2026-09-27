@@ -13,7 +13,7 @@ fuzzed and driven by scripts.
 | `vt-transport` | `Transport` trait; local PTY (ConPTY on Windows), serial (termios or Win32), Telnet (with RFC 2217 COM port control), SSH (OpenSSH client), LAT on Linux |
 | `vt-lat` | LAT messages and a session state machine, with no I/O at all, so the protocol is tested against captured frames rather than a wire ([lat-protocol.md](https://github.com/issinoho/veetee/blob/main/docs/lat-protocol.md)) |
 | `vt-lat-helper` | `veetee-lat-helper`: opens the LAT socket and hands it back through a Unix socket pair, so nothing that draws a terminal holds `CAP_NET_RAW` |
-| `veetee` | GTK4/libadwaita application: a window holds one or two sessions (`workspace.rs`), each drawn by a terminal view; Set-Up overlay and saved settings (`setup_store.rs`), sound synthesis (`sound.rs`, cpal), keymap editor, appearance preferences |
+| `veetee` | GTK4/libadwaita application: a window holds up to four sessions, two on the screen (`workspace.rs`), each drawn by a terminal view; Set-Up overlay and saved settings (`setup_store.rs`), sound synthesis (`sound.rs`, cpal), keymap editor, appearance preferences |
 | `vt-headless` | Script runner, recording replay and parser tracer used by the conformance suites |
 | `xtask` | `cargo xtask vttest`, `esctest`, `openvms` and `dist` |
 | `packaging/windows` | Bundles the Windows zip with the GTK runtime from MSYS2 |

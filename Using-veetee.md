@@ -76,25 +76,34 @@ The VT525 model draws in colour; the host can assign normal and alternate text c
 its own 16-colour map. Hosts can also choose a blinking or steady, block or underline cursor
 (DECSCUSR) and name the session: a VT520 session name (DECSWT) becomes the window title.
 
-## Dual sessions
+## Sessions
 
-Like a VT420 or VT520 with two communication lines, a veetee window can hold two sessions, each
-with its own connection and its own terminal state: pages, character sets, UDKs, soft fonts,
-status line and Set-Up.
+Like a VT520 with its sessions on different communication lines, a veetee window holds more than
+one session, each with its own connection and its own terminal state: pages, character sets, UDKs,
+soft fonts, status line and Set-Up. A **VT520 or VT525 has four** (S1 to S4), a VT420 or VT510
+two, and earlier models one. From 1.8.0.
 
-- Start with `--sessions 2`, or choose **Open Second Session** from the window menu. The second
-  session connects to the same destination as the first.
-- The window splits horizontally, with a title bar over each session showing its number and
-  name. The window title follows the active session.
-- **F4** (the Session key) moves the keyboard to the other session; clicking a session does the
-  same. A host can make its session active with DECES.
-- **Close Session** in the window menu closes the one with the keyboard, and the other takes the
-  whole window. With a single session open it says so and does nothing: that session is the
-  window, and the window has its own close button.
-- A session that ends by itself does the same — log out of one of two and the other gets the
-  window back, with the reason shown as a notification. The single-session behaviour is different
-  on purpose: there the screen is kept, marked *Disconnected*, so that what was on it can still be
-  read and copied.
+- **New Session** in the window menu asks where the session connects: this window's connection,
+  or any saved connection, so one window can hold, say, Telnet, SSH, LAT and a serial line. The
+  session keeps the window's model. `--sessions N` opens N to the window's connection.
+- **Two on the screen at once**, as on a VT520: the active session and the one active before it,
+  split horizontally with a title bar each. The rest keep running, out of sight.
+- **F4** (the Session key) moves to the next session, S1 → S2 → S3 → S4; **Alt+1 to Alt+4** go
+  to one directly, as Caps Lock with keypad 1–4 on a VT520. Clicking a session's screen makes it
+  active too, and a host can with DECES.
+- **Ctrl+F4** switches between one window and two, as Ctrl+Session does, and **Ctrl+Shift+Up and
+  Down** move the line between the two; it stays where you leave it.
+- **Session icons**: with more than one session, a row of icons above the windows, one per
+  session, named by the host (DECSIN) or from the session's name. The active session's is raised;
+  one out of sight whose host has sent something turns orange and blinks until you look; clicking
+  an icon goes to that session. *Framed windows* in Display Set-Up (DECFWM), on by default, turns
+  the title bars and icons on and off.
+- Each session's Set-Up is its own, saved as `setup-vt520-session3.conf` and so on.
+- **Close Session** in the window menu closes the active session, and the one before it takes its
+  place. With a single session open it says so and does nothing: that session is the window. A
+  session that ends by itself does the same, with the reason shown as a notification; a single
+  session's screen is kept instead, marked *Disconnected*, so that it can still be read and copied.
+- Several sessions over one line (TD/SMP, with SSU on the host) are not provided.
 
 ## Status line
 
@@ -159,8 +168,8 @@ Ctrl+F5 (or Ctrl+Break) sends the answerback message.
 
 ## Not yet available
 
-A third and fourth session in a window (a VT520 has four), Sixel and ReGIS graphics, the
+Several sessions over one line (TD/SMP), Sixel and ReGIS graphics, the
 Tektronix modes, XMODEM, YMODEM and ZMODEM, and the few Set-Up settings listed under *What takes
 effect* in [[Set-Up]]. Printing (from 1.5.0, [[Printing]]), Kermit file transfer (from 1.3.0,
-[[File Transfer]]) and a serial line set from Communications Set-Up (from 1.6.0, [[Connections]])
-are all available.
+[[File Transfer]]), a serial line set from Communications Set-Up (from 1.6.0, [[Connections]])
+and four sessions (from 1.8.0) are all available.

@@ -33,7 +33,8 @@ acknowledged, and takes the host's messages in order — and gave Kermit long pa
 **1.5.0** (25 September) added **printing** ([[Printing]]) and honours XOFF from the host.
 **1.6.0** (26 September) made **Communications Set-Up set the serial line**, from Set-Up or the
 host, and gave Printer Set-Up its print mode, extent and terminator. **1.7.0** (26 September)
-added manual pages and `--version`.
+added manual pages and `--version`. **1.8.0** (27 September) brought **four sessions** to the
+VT520 and VT525, with session icons, and parity errors shown on a serial line.
 
 The distribution questions that were open before 1.0 are both settled:
 
@@ -48,7 +49,7 @@ The distribution questions that were open before 1.0 are both settled:
   worth it. The Flatpak bundle is unaffected and still ships with every release.
 
 And these are what 1.0 ships with rather than fixes: serial line settings in Set-Up that were
-stored but not applied (they are from 1.6.0), two sessions in a window where a VT520 has four, printing left to after
+stored but not applied (they are from 1.6.0), two sessions in a window where a VT520 has four (four from 1.8.0), printing left to after
 1.0 (it came in 1.5.0), and an indicator status line not checked against real hardware. Two more wait on things
 nobody here has — whether a DECserver, Lantronix or Moxa answers RFC 2217 as `ser2net` does, and
 whether any OpenVMS application drives protected fields, which may be nothing at all.

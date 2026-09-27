@@ -12,8 +12,9 @@ your login shell.
 | `--serial DEVICE` | A serial line: `/dev/ttyUSB0` on Linux, `COM3` on Windows |
 | `--port PORT` | TCP port for `--telnet` or `--ssh` |
 
-Add `--sessions 2` to open two sessions to the same destination in one split window (see
-[[Using veetee]]).
+Add `--sessions N` to open up to four sessions (on a VT520 or VT525) to the same destination in
+one window, or open each with **New Session**, which asks where it connects (see
+[Sessions](Using-veetee#sessions)).
 
 ## Saved connections
 

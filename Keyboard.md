@@ -14,7 +14,10 @@ built-in map.
 | F1 or Pause | Hold Screen |
 | F2 or Print Screen | Print Screen |
 | F3 | Set-Up |
-| F4 | Session — moves the keyboard to the other session |
+| F4 | Session — moves the keyboard to the next session |
+| Alt+1–Alt+4 | Session 1 to 4 directly ([Sessions](Using-veetee#sessions)) |
+| Ctrl+F4 | One window or two |
+| Ctrl+Shift+Up, Ctrl+Shift+Down | Move the line between two windows |
 | F5 or Break | Break |
 | Scroll Lock | Do — the EVE and TPU command line |
 | Ctrl+F2 or Ctrl+Print Screen | Auto print on or off ([[Printing]]) |
@@ -126,7 +129,9 @@ PC keys are GDK key names with `Ctrl+`, `Shift+` and `Alt+` prefixes. DEC names 
 `delete`, `return`, `tab`, `escape`,
 `udk6`–`udk20`, and the local functions `hold-screen`, `print-screen`, `auto-print`, `set-up`, `session`,
 `break`, `answerback`, `copy`, `paste`, `mark-checkpoint`, `pan-up`, `pan-down`, `pan-prev-page`,
-`pan-next-page`, `review-back`, `review-forward` and `search`.
+`pan-next-page`, `review-back`, `review-forward`, `search`, `session-1` to `session-4`,
+`split-screen`, `split-up` and `split-down`. A keymap saved before a function existed gains it on
+its default key, where that key is free in it (from 1.8.0).
 
 ## User-defined and programmed keys
 

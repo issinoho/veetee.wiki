@@ -48,7 +48,7 @@ Every screen has **To Next Set-Up** and **To Directory** fields.
 
 They are the terminal's power-up settings: veetee starts with them, and a host reset (RIS) or
 **Recall** returns to them. **Default** deletes the file and goes back to the factory settings.
-A second session (`--sessions 2`) has its own file.
+Each session (S1 to S4) has its own file.
 
 ## The screens
 
@@ -117,8 +117,8 @@ version. A message such as *Done* takes its place until the next key.
 | Menu | Holds |
 |------|-------|
 | Actions | Clear display, Clear communications, Reset this session, Restore factory defaults |
-| Session | Update session (only when active, when available, at regular intervals) |
-| Display | Lines per screen and Auto resize, Lines per page, Columns per page and Clear on change, Status display, Scrolling mode (slow smooth, fast smooth, jump), Screen background, Cursor display, Cursor coupling, Zero font, Auto wrap, New line mode, Lock user preferences, Show control characters, CRT saver (never, 5–60 minutes) and Host wake-up, Energy saver, Overscan, Screen alignment |
+| Session | Select session (the current one), Update session (only when active, when available, at regular intervals) |
+| Display | Lines per screen and Auto resize, Lines per page, Columns per page and Clear on change, Status display, Scrolling mode (slow smooth, fast smooth, jump), Screen background, Cursor display, Cursor coupling, Zero font, Auto wrap, New line mode, Lock user preferences, Show control characters, CRT saver (never, 5–60 minutes) and Host wake-up, Energy saver, Overscan, Framed windows (title bars and session icons, [Sessions](Using-veetee#sessions)), Screen alignment |
 | Terminal type | Emulation mode (VT520 to VT52 mode), Terminal ID to host, VT default character set, 7-bit NRCS characters, Transmit 7-bit controls |
 | Keyboard | VT keyboard language, Lock key definitions, Caps lock function, keyclick, warning bell and margin bell volumes, Keyboard encoding, Auto repeat, Data processing keys, Application cursor keys, Application keypad mode |
 | Communication | Word size, Parity (including unchecked parities), Stop bits, Transmit and Receive speed (300 to 115.2K), transmit and receive flow control and threshold, transmit and function key rate limits, Ignore Null character, Local echo, Half duplex, Auto answerback, Answerback message..., Answerback concealed |
