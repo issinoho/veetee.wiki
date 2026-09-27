@@ -71,8 +71,14 @@ not arrive complete is removed.
 - **A cancelled transfer to C-Kermit can leave a partial file.** C-Kermit's default,
   `SET FILE INCOMPLETE AUTO`, keeps an incomplete *binary* file even when told to throw it away.
   `SET FILE INCOMPLETE DISCARD` at the host's prompt stops that.
+- **On a line with parity** (7 bits, even parity, say), start C-Kermit on OpenVMS with the parity
+  on its command line — `kermit -p e -r` to receive, `kermit -p e -i -s FILE` to send a binary
+  file. At its own prompt C-Kermit reads what you type with the parity bit still on, so Return
+  never ends a command and Ctrl+C and Ctrl+Y do not get you out; a session stuck there has to be
+  stopped (`STOP/ID`) from another. veetee needs nothing: eighth-bit prefixing is always asked
+  for, and a binary file crosses a seven-bit line intact.
 - **Tested against** C-Kermit 9.0.300 on OpenVMS IA64 over Telnet, LAT and a serial line at 9600
-  baud (a USB adapter to a terminal port), and C-Kermit 10 and G-Kermit 2.01 on Linux. Not yet
+  baud, 8N1 and 7E1 (a USB adapter to a terminal port), and C-Kermit 10 and G-Kermit 2.01 on Linux. Not yet
   against KERMIT-32, or over SSH to OpenVMS.
 
 ## Without the window
