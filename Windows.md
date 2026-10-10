@@ -8,7 +8,7 @@ registry.
 
 1. Download `veetee-VERSION-x86_64-windows.zip` from the
    [releases page](https://github.com/issinoho/veetee/releases) and check it against `SHA256SUMS`
-   if you like (`certutil -hashfile veetee-1.9.0-x86_64-windows.zip SHA256`).
+   if you like (`certutil -hashfile veetee-1.9.1-x86_64-windows.zip SHA256`).
 2. Unzip it anywhere, for example to `C:\Tools\veetee`.
 3. Run `bin\veetee.exe`, or make a shortcut to it with the options you want, such as
    `bin\veetee.exe --telnet vms1`.
@@ -26,7 +26,7 @@ signed version (*More info* → *Run anyway*) until the download has built a rep
 | Local shell | Command Prompt (`%COMSPEC%`) on a Windows pseudo console (ConPTY) |
 | `--command` | Run through `cmd /C` |
 | `--telnet` | veetee's own Telnet client, as on Linux |
-| `--ssh` | Windows' OpenSSH client (`ssh.exe`, an optional Windows feature) on a pseudo console |
+| `--ssh` | Windows' OpenSSH client (`ssh.exe`, an optional Windows feature) over pipes, from 1.9.1 |
 | `--serial COM3` | COM ports through the Windows communications API; Break sends a line break |
 | Keyboard map | Saved in `%LOCALAPPDATA%\veetee\keymap.toml` |
 | `vt-headless` | Included in `bin` |
@@ -35,18 +35,22 @@ signed version (*More info* → *Run anyway*) until the download has built a rep
 
 ## Differences from Linux
 
-- **Local sessions and SSH go through ConPTY.** Windows' pseudo console re-draws a program's
-  output itself, so console programs such as `cmd` see a Windows console rather than a raw VT420
-  line. SSH is affected too, because veetee runs the OpenSSH client on a pseudo console: ConPTY
-  reads its output as UTF-8, so **8-bit C1 controls do not survive an SSH session** — a `CSI`
-  sent as one byte (`9/11`) is replaced with U+FFFD, and the application draws nothing. OpenVMS
-  sends 8-bit controls to a terminal it believes is eight-bit, so EVE and TPU are unusable that
-  way; `SET TERMINAL/NOEIGHTBIT` avoids it, as does connecting with Telnet. Telnet and serial
-  lines talk to veetee directly, exactly as on Linux.
+- **Local sessions go through ConPTY.** Windows' pseudo console re-draws a program's output
+  itself, so console programs such as `cmd` see a Windows console rather than a raw VT420 line.
+- **SSH runs over pipes** from 1.9.1, so the host's output reaches veetee as sent, as it does
+  over Telnet and serial lines. Up to 1.9.0 it went through ConPTY too, which lost 132 columns,
+  DEC line drawing, 8-bit controls and the keypad's ENTER; take 1.9.1 if you use SSH on Windows.
+  OpenSSH still asks for passwords, passphrases and new host keys on its console, and veetee shows
+  those prompts and sends what you type to them until the host starts talking.
+- **Over SSH the host is not told the window size.** Windows' OpenSSH takes the size from a
+  console, and over pipes it has none, so the host keeps its default (usually 80 × 24) and is not
+  told when the window is resized. OpenVMS is unaffected: `SET TERMINAL/WIDTH` and the 132-column
+  switch work as usual. On a Unix host, run `resize` or `stty cols` after resizing.
 - **Host-programmed keys (DECPAK)** are matched by key position using Windows virtual-key codes,
   which assume a US layout; on layouts such as AZERTY a programmed letter key may land elsewhere.
-- **The keypad Enter key cannot send DEC ENTER**, because GTK gives it the same key symbol as
-  Return. Bind `kp-enter` to another key in the Keyboard Map window ([[Keyboard]]).
+- **The numeric keypad** reads the extended-key flag that GTK's Windows backend drops, so from
+  1.9.1 keypad Enter is ENTER and the keypad stays the keypad whichever way Num Lock (PF1) last
+  went. Up to 1.9.0 every other press of PF1 turned the keypad into cursor keys ([[Keyboard]]).
 - **OpenGL** comes from the graphics driver. Very old drivers, remote desktop sessions and some
   virtual machines offer only OpenGL 1.1; veetee then cannot draw (see [[Troubleshooting]]).
 

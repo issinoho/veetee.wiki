@@ -8,8 +8,8 @@
   `mesa-utils`); inside virtual machines enable 3D acceleration.
 - **Windows: nothing appears, or "OpenGL unavailable"**: update the graphics driver. Remote Desktop
   sessions and some virtual machines only offer OpenGL 1.1.
-- **Windows: SmartScreen warning**: the build is not code-signed yet; choose *More info* →
-  *Run anyway*.
+- **Windows: SmartScreen warning**: releases are signed, but a newly signed version may be asked
+  about until it builds a reputation; choose *More info* → *Run anyway* ([[Windows]]).
 - **Windows: a missing DLL**: keep the `bin`, `lib` and `share` folders of the zip together;
   `veetee.exe` cannot be copied out on its own.
 

@@ -58,16 +58,10 @@ PF1 is the EDT and EVE **Gold** key; PF2 is EDT's **Help**. The keypad works the
 Num Lock's light is on or off. If your keyboard has no numeric keypad, bind PF1–PF4 to other keys
 in the Keyboard Map window.
 
-**On Windows the keypad Enter key does not arrive as DEC ENTER.** GTK's Windows backend maps it and
-the main Return key to the same key symbol (`GDK_KEY_Return`) without checking the extended-key bit
-that tells them apart, so veetee cannot distinguish them and sends a carriage return for both. An
-application waiting for ENTER shows this as a `^M` echoed at its prompt instead of acting: in EDT,
-typing a search string and pressing keypad Enter leaves `Search for: Line 47^M` on the screen.
-
-Until GTK tells the two keys apart, bind `kp-enter` to another key — Ctrl+Return, say — in the
-Keyboard Map window. EDT itself often does not need ENTER: at the *Search for:* prompt, **ADVANCE**
-(keypad 4) and **BACKUP** (keypad 5) search forwards and backwards, and the PF2 help keypad shows
-which keypad keys end which prompts. Linux is unaffected.
+**On Windows up to 1.9.0** the keypad Enter key sent a carriage return rather than DEC ENTER
+(EDT left `^M` at its prompt), and every other press of PF1 turned the keypad into cursor keys, so
+GOLD 4 worked only on the second try. GTK's Windows backend drops the extended-key bit that tells
+these keys apart; from 1.9.1 veetee reads it itself, and the keypad behaves as on Linux.
 
 ## Main keypad
 
