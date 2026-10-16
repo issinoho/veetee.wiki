@@ -113,7 +113,12 @@ because it is new behaviour, and it carries the LAT fixes of 1.1.2.
 |---|---|
 | [GitHub releases](https://github.com/issinoho/veetee/releases) | `.deb`, `.rpm`, tarball, Flatpak bundle and the Windows zip |
 | [`ppa:issinoho/veetee`](https://launchpad.net/~issinoho/+archive/ubuntu/veetee) | Ubuntu 26.04 (resolute) only; see [[Getting Started]] |
-| winget | *submitted, in review* — [winget-pkgs#436670](https://github.com/microsoft/winget-pkgs/pull/436670) offers `issinoho.veetee` as a portable package |
+| winget | `Issinoho.veetee`, a portable package — *1.9.1 in review* as [winget-pkgs#453859](https://github.com/microsoft/winget-pkgs/pull/453859); not yet installable |
+
+1.9.0 merged as `issinoho.veetee` ([winget-pkgs#436670](https://github.com/microsoft/winget-pkgs/pull/436670))
+but never reached the published index: `Issinoho.Loadbearer` was already there under a capital I,
+and winget identifiers are case-insensitive. From 1.9.1 the package is `Issinoho.veetee`; see
+`packaging/winget/README.md`.
 
 The PPA covers 26.04 alone because the gtk-rs crates need Rust 1.92 and 24.04's archive stops at
 1.91. The packaging and the reasoning are in `packaging/ubuntu` in the repository.
