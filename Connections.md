@@ -149,6 +149,18 @@ In the Flatpak, `ssh` runs on the host, with the host session's `DISPLAY`; a dis
 `--display` is passed across to it. On Windows the options reach Windows' own `ssh.exe`, which
 also needs an X server running locally.
 
+Write the display with its colon: `:2`, not `2`. From 1.11.1 veetee refuses a display without
+one. Earlier releases passed it on, and OpenSSH then warned "No xauth data; using fake
+authentication data" and could not connect any of the host's clients to it.
+
+A whole desktop, such as CDE on OpenVMS, is best given its own X server and trusted forwarding,
+since its session and window managers need what `-X` withholds:
+
+```sh
+Xephyr -screen 1800x900 :2 &
+veetee --ssh user@server.host.com -Y --display :2
+```
+
 On Windows, from 1.9.1, the client runs over pipes, so the host's output reaches veetee as sent:
 132 columns, DEC line drawing, 8-bit C1 controls and the keypad all work as on Linux. OpenSSH's
 own prompts (password, passphrase, new host key) still appear in the window and take what you
