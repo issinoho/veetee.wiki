@@ -84,8 +84,15 @@ is left out. **Timestamp Log Lines** starts each line with the date and time.
 | `--log-timestamps` | Starts each logged line with the date and time |
 | `--log-raw` | Logs the host's bytes exactly as received instead |
 
-Telnet, SSH and serial windows **stay open when the connection closes**, so you can still read and
-copy the final screen. Local shells and commands close their window when they exit.
+Telnet, SSH, LAT and serial windows **stay open when the connection closes**, so you can still
+read and copy the final screen. Local shells and commands close their window when they exit.
+
+**Press Return to reconnect.** On a session whose connection has closed, Return (or keypad Enter)
+opens the same connection again, with the session's saved Set-Up, as at power-up. Set-Up changes
+that were not saved are not carried over. The new session takes the old one's place once it has
+connected. If it cannot connect, the old screen stays and a notification says why, and Return
+tries again. Other keys do nothing on a closed session. A `--record` or `--log` file belongs to the
+first connection and is not reopened.
 
 ## Telnet
 

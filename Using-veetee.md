@@ -102,7 +102,8 @@ two, and earlier models one. From 1.8.0.
 - **Close Session** in the window menu closes the active session, and the one before it takes its
   place. With a single session open it says so and does nothing: that session is the window. A
   session that ends by itself does the same, with the reason shown as a notification; a single
-  session's screen is kept instead, marked *Disconnected*, so that it can still be read and copied.
+  Telnet, SSH, LAT or serial session's screen is kept instead, marked *Disconnected*, so that it
+  can still be read and copied, and **Return** reconnects it (see [[Connections]]).
 - Several sessions over one line (TD/SMP, with SSU on the host) are not provided.
 
 ## Status line
