@@ -38,7 +38,7 @@ VT520 and VT525, with session icons, and parity errors shown on a serial line. *
 (27 September) made the Set-Up settings that were stored only act: zero style, transmit rate
 limit, modem control, overscan, host wake-up and the energy saver. **1.9.1** (10 October) fixed
 SSH and the numeric keypad on Windows. **1.10.0** (24 October) made Return reconnect a session
-whose connection has closed.
+whose connection has closed, and **1.11.0** (24 October) brought X11 forwarding over SSH.
 
 The distribution questions that were open before 1.0 are both settled:
 

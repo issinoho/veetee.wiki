@@ -123,6 +123,32 @@ veetee --ssh vms1 --port 2222
 
 OpenSSH only sends a BREAK through its escape sequence: press Return, then type `~B`.
 
+### X11 forwarding
+
+From 1.11.0, veetee can ask OpenSSH to forward X11, so X programs started on the host open their
+windows on a display here.
+
+```sh
+veetee --ssh user@server.host.com -X                  # as ssh -X
+veetee --ssh user@server.host.com -Y                  # as ssh -Y: trusted clients
+veetee --display :2 --ssh user@server.host.com -X     # as DISPLAY=:2 ssh -X user@server.host.com
+```
+
+| Option | Saved connection | Effect |
+|---|---|---|
+| `-X`, `--x11` | `x11 = "on"` | Forwards X11 with the X security extension's restrictions, as `ssh -X` |
+| `-Y`, `--x11-trusted` | `x11 = "trusted"` | Forwards X11 with the clients trusted as local ones, as `ssh -Y` |
+| `--display DISPLAY` | `display = ":2"` | The display the clients appear on; by default veetee's own `DISPLAY` |
+
+In the **Connections** dialog an SSH connection has an *X11 forwarding* choice (*As ~/.ssh/config
+says*, *On (ssh -X)*, *Trusted (ssh -Y)*) and an *X display* field. Without any of these,
+`ForwardX11` in `~/.ssh/config` decides, and it is off unless set there. The options apply only to
+SSH.
+
+In the Flatpak, `ssh` runs on the host, with the host session's `DISPLAY`; a display given with
+`--display` is passed across to it. On Windows the options reach Windows' own `ssh.exe`, which
+also needs an X server running locally.
+
 On Windows the client runs on a pseudo console, which reads its output as UTF-8 and so destroys
 8-bit C1 controls; use Telnet, or `SET TERMINAL/NOEIGHTBIT`, for hosts that send them ([[Windows]]).
 
