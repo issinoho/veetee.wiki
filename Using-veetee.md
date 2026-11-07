@@ -83,9 +83,11 @@ one session, each with its own connection and its own terminal state: pages, cha
 soft fonts, status line and Set-Up. A **VT520 or VT525 has four** (S1 to S4), a VT420 or VT510
 two, and earlier models one. From 1.8.0.
 
-- **New Session** in the window menu asks where the session connects: this window's connection,
-  or any saved connection, so one window can hold, say, Telnet, SSH, LAT and a serial line. The
-  session keeps the window's model. `--sessions N` opens N to the window's connection.
+- **New Session** in the window menu asks where the session connects: a new connection, this
+  window's connection, or any saved connection, so one window can hold, say, Telnet, SSH, LAT and
+  a serial line. *New Connection…* asks the kind, then only that kind's details, and can save it
+  as a connection on the way (from 1.12.0); a local shell opens at once. The session keeps the
+  window's model. `--sessions N` opens N to the window's connection.
 - **Two on the screen at once**, as on a VT520: the active session and the one active before it,
   split horizontally with a title bar each. The rest keep running, out of sight.
 - **F4** (the Session key) moves to the next session, S1 → S2 → S3 → S4; **Alt+1 to Alt+4** go
