@@ -8,8 +8,9 @@ fonts, dot stretching and scan lines. The window menu has:
 - **Phosphor** — white (P4), green (P1) or amber (P3); `--phosphor` chooses it at start
 - **Screen** — Glow, Afterglow, Curved Screen and Visible Bell (see below)
 - **Set-Up** — the terminal's Set-Up screens, as F3 (see [[Set-Up]])
-- **Open Second Session** — a second connection to the same destination (see below)
+- **New Session** — another session in the window, on a connection of its choosing (see below)
 - **Close Session** — closes the session the keyboard is in, leaving the other the whole window
+- **Separate Sessions** — a window of its own for each session, still connected (see below)
 - **Mark Checkpoint** — a named point in the session recording (see [[Connections]])
 - **Keyboard Map…** — the keymap editor (see [[Keyboard]])
 - **Full Screen**
@@ -106,6 +107,12 @@ two, and earlier models one. From 1.8.0.
   session that ends by itself does the same, with the reason shown as a notification; a single
   Telnet, SSH, LAT or serial session's screen is kept instead, marked *Disconnected*, so that it
   can still be read and copied, and **Return** reconnects it (see [[Connections]]).
+- **Separate Sessions** in the window menu (after 1.12.0) splits a window of several sessions into
+  a window per session: the active session keeps the window, and each of the others moves to a new
+  window of its own, still connected, its screen and scrollback as they were. A moved session keeps
+  its number, so its Set-Up still saves where it came from; one with a file transfer running stays
+  until the transfer ends. A VT520 has no such function — its sessions share one screen — but on a
+  desktop a window each is often more useful.
 - Several sessions over one line (TD/SMP, with SSU on the host) are not provided.
 
 ## Status line
