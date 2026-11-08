@@ -40,7 +40,8 @@ limit, modem control, overscan, host wake-up and the energy saver. **1.9.1** (10
 SSH and the numeric keypad on Windows. **1.10.0** (24 October) made Return reconnect a session
 whose connection has closed, **1.11.0** (24 October) brought X11 forwarding over SSH, and
 **1.11.1** made an X display without its colon an error rather than a failure on the host, and
-**1.12.0** (7 November) let New Session make a new connection instead of offering only saved ones.
+**1.12.0** (7 November) let New Session make a new connection instead of offering only saved ones, and
+**1.13.0** (8 November) brought Separate Sessions, a window of its own for each session of a window.
 
 The distribution questions that were open before 1.0 are both settled:
 

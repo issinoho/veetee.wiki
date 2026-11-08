@@ -107,7 +107,7 @@ two, and earlier models one. From 1.8.0.
   session that ends by itself does the same, with the reason shown as a notification; a single
   Telnet, SSH, LAT or serial session's screen is kept instead, marked *Disconnected*, so that it
   can still be read and copied, and **Return** reconnects it (see [[Connections]]).
-- **Separate Sessions** in the window menu (after 1.12.0) splits a window of several sessions into
+- **Separate Sessions** in the window menu (from 1.13.0) splits a window of several sessions into
   a window per session: the active session keeps the window, and each of the others moves to a new
   window of its own, still connected, its screen and scrollback as they were. A moved session keeps
   its number, so its Set-Up still saves where it came from; one with a file transfer running stays

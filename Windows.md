@@ -8,7 +8,7 @@ registry.
 
 1. Download `veetee-VERSION-x86_64-windows.zip` from the
    [releases page](https://github.com/issinoho/veetee/releases) and check it against `SHA256SUMS`
-   if you like (`certutil -hashfile veetee-1.12.0-x86_64-windows.zip SHA256`).
+   if you like (`certutil -hashfile veetee-1.13.0-x86_64-windows.zip SHA256`).
 2. Unzip it anywhere, for example to `C:\Tools\veetee`.
 3. Run `bin\veetee.exe`, or make a shortcut to it with the options you want, such as
    `bin\veetee.exe --telnet vms1`.
