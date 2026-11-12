@@ -6,6 +6,8 @@
   libadwaita, e.g. `sudo apt install libgtk-4-1 libadwaita-1-0`.
 - **Blank or black window**: veetee needs OpenGL 3.3. On Linux check `glxinfo -B` (package
   `mesa-utils`); inside virtual machines enable 3D acceleration.
+- **"Unable to create a GL context" with NVIDIA's driver** (1.13.0 and earlier): update to 1.13.1,
+  or start veetee with `GDK_DEBUG=gl-prefer-gl`.
 - **Windows: nothing appears, or "OpenGL unavailable"**: update the graphics driver. Remote Desktop
   sessions and some virtual machines only offer OpenGL 1.1.
 - **Windows: SmartScreen warning**: releases are signed, but a newly signed version may be asked
